@@ -98,6 +98,7 @@ class ExternalBankAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccountCreateResponse:
         """
         Creates an external bank account within a program or Lithic account.
@@ -146,6 +147,8 @@ class ExternalBankAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -174,6 +177,7 @@ class ExternalBankAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccountCreateResponse:
         """
         Creates an external bank account within a program or Lithic account.
@@ -220,6 +224,8 @@ class ExternalBankAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -248,6 +254,7 @@ class ExternalBankAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccountCreateResponse:
         """
         Creates an external bank account within a program or Lithic account.
@@ -294,6 +301,8 @@ class ExternalBankAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -346,6 +355,7 @@ class ExternalBankAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccountCreateResponse:
         return self._post(
             "/v1/external_bank_accounts",
@@ -372,7 +382,11 @@ class ExternalBankAccounts(SyncAPIResource):
                 external_bank_account_create_params.ExternalBankAccountCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccountCreateResponse,
         )
@@ -434,6 +448,7 @@ class ExternalBankAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccountUpdateResponse:
         """
         Update the external bank account by token.
@@ -463,6 +478,8 @@ class ExternalBankAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_bank_account_token:
             raise ValueError(
@@ -488,7 +505,11 @@ class ExternalBankAccounts(SyncAPIResource):
                 external_bank_account_update_params.ExternalBankAccountUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccountUpdateResponse,
         )
@@ -569,6 +590,7 @@ class ExternalBankAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccount:
         """
         Pause an external bank account
@@ -581,6 +603,8 @@ class ExternalBankAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_bank_account_token:
             raise ValueError(
@@ -592,7 +616,11 @@ class ExternalBankAccounts(SyncAPIResource):
                 external_bank_account_token=external_bank_account_token,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccount,
         )
@@ -608,6 +636,7 @@ class ExternalBankAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccountRetryMicroDepositsResponse:
         """
         Retry external bank account micro deposit verification.
@@ -620,6 +649,8 @@ class ExternalBankAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_bank_account_token:
             raise ValueError(
@@ -635,7 +666,11 @@ class ExternalBankAccounts(SyncAPIResource):
                 external_bank_account_retry_micro_deposits_params.ExternalBankAccountRetryMicroDepositsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccountRetryMicroDepositsResponse,
         )
@@ -651,6 +686,7 @@ class ExternalBankAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccount:
         """
         Retry external bank account prenote verification.
@@ -663,6 +699,8 @@ class ExternalBankAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_bank_account_token:
             raise ValueError(
@@ -678,7 +716,11 @@ class ExternalBankAccounts(SyncAPIResource):
                 external_bank_account_retry_prenote_params.ExternalBankAccountRetryPrenoteParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccount,
         )
@@ -695,6 +737,7 @@ class ExternalBankAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccount:
         """Update the verification method for an external bank account.
 
@@ -714,6 +757,8 @@ class ExternalBankAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_bank_account_token:
             raise ValueError(
@@ -732,7 +777,11 @@ class ExternalBankAccounts(SyncAPIResource):
                 external_bank_account_set_verification_method_params.ExternalBankAccountSetVerificationMethodParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccount,
         )
@@ -747,6 +796,7 @@ class ExternalBankAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccount:
         """
         Unpause an external bank account
@@ -759,6 +809,8 @@ class ExternalBankAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_bank_account_token:
             raise ValueError(
@@ -770,7 +822,11 @@ class ExternalBankAccounts(SyncAPIResource):
                 external_bank_account_token=external_bank_account_token,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccount,
         )
@@ -827,6 +883,7 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccountCreateResponse:
         """
         Creates an external bank account within a program or Lithic account.
@@ -875,6 +932,8 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -903,6 +962,7 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccountCreateResponse:
         """
         Creates an external bank account within a program or Lithic account.
@@ -949,6 +1009,8 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -977,6 +1039,7 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccountCreateResponse:
         """
         Creates an external bank account within a program or Lithic account.
@@ -1023,6 +1086,8 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -1075,6 +1140,7 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccountCreateResponse:
         return await self._post(
             "/v1/external_bank_accounts",
@@ -1101,7 +1167,11 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
                 external_bank_account_create_params.ExternalBankAccountCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccountCreateResponse,
         )
@@ -1163,6 +1233,7 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccountUpdateResponse:
         """
         Update the external bank account by token.
@@ -1192,6 +1263,8 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_bank_account_token:
             raise ValueError(
@@ -1217,7 +1290,11 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
                 external_bank_account_update_params.ExternalBankAccountUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccountUpdateResponse,
         )
@@ -1298,6 +1375,7 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccount:
         """
         Pause an external bank account
@@ -1310,6 +1388,8 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_bank_account_token:
             raise ValueError(
@@ -1321,7 +1401,11 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
                 external_bank_account_token=external_bank_account_token,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccount,
         )
@@ -1337,6 +1421,7 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccountRetryMicroDepositsResponse:
         """
         Retry external bank account micro deposit verification.
@@ -1349,6 +1434,8 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_bank_account_token:
             raise ValueError(
@@ -1364,7 +1451,11 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
                 external_bank_account_retry_micro_deposits_params.ExternalBankAccountRetryMicroDepositsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccountRetryMicroDepositsResponse,
         )
@@ -1380,6 +1471,7 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccount:
         """
         Retry external bank account prenote verification.
@@ -1392,6 +1484,8 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_bank_account_token:
             raise ValueError(
@@ -1407,7 +1501,11 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
                 external_bank_account_retry_prenote_params.ExternalBankAccountRetryPrenoteParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccount,
         )
@@ -1424,6 +1522,7 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccount:
         """Update the verification method for an external bank account.
 
@@ -1443,6 +1542,8 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_bank_account_token:
             raise ValueError(
@@ -1461,7 +1562,11 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
                 external_bank_account_set_verification_method_params.ExternalBankAccountSetVerificationMethodParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccount,
         )
@@ -1476,6 +1581,7 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalBankAccount:
         """
         Unpause an external bank account
@@ -1488,6 +1594,8 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_bank_account_token:
             raise ValueError(
@@ -1499,7 +1607,11 @@ class AsyncExternalBankAccounts(AsyncAPIResource):
                 external_bank_account_token=external_bank_account_token,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalBankAccount,
         )

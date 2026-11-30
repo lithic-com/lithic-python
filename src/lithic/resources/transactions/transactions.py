@@ -215,6 +215,7 @@ class Transactions(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Expire authorization
@@ -227,6 +228,8 @@ class Transactions(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not transaction_token:
             raise ValueError(f"Expected a non-empty value for `transaction_token` but received {transaction_token!r}")
@@ -235,7 +238,11 @@ class Transactions(SyncAPIResource):
                 "/v1/transactions/{transaction_token}/expire_authorization", transaction_token=transaction_token
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -251,6 +258,7 @@ class Transactions(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """Route a card transaction to a financial account.
 
@@ -267,6 +275,8 @@ class Transactions(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not transaction_token:
             raise ValueError(f"Expected a non-empty value for `transaction_token` but received {transaction_token!r}")
@@ -276,7 +286,11 @@ class Transactions(SyncAPIResource):
                 {"financial_account_token": financial_account_token}, transaction_route_params.TransactionRouteParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -312,6 +326,7 @@ class Transactions(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateAuthorizationResponse:
         """
         Simulates an authorization request from the card network as if it came from a
@@ -394,6 +409,8 @@ class Transactions(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/authorize",
@@ -418,7 +435,11 @@ class Transactions(SyncAPIResource):
                 transaction_simulate_authorization_params.TransactionSimulateAuthorizationParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateAuthorizationResponse,
         )
@@ -434,6 +455,7 @@ class Transactions(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateAuthorizationAdviceResponse:
         """
         Simulates an authorization advice from the card network as if it came from a
@@ -453,6 +475,8 @@ class Transactions(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/authorization_advice",
@@ -464,7 +488,11 @@ class Transactions(SyncAPIResource):
                 transaction_simulate_authorization_advice_params.TransactionSimulateAuthorizationAdviceParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateAuthorizationAdviceResponse,
         )
@@ -480,6 +508,7 @@ class Transactions(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateClearingResponse:
         """Clears an existing authorization, either debit or credit.
 
@@ -512,6 +541,8 @@ class Transactions(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/clearing",
@@ -523,7 +554,11 @@ class Transactions(SyncAPIResource):
                 transaction_simulate_clearing_params.TransactionSimulateClearingParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateClearingResponse,
         )
@@ -547,6 +582,7 @@ class Transactions(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateCreditAuthorizationResponse:
         """Simulates a credit authorization advice from the card network.
 
@@ -585,6 +621,8 @@ class Transactions(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/credit_authorization_advice",
@@ -603,7 +641,11 @@ class Transactions(SyncAPIResource):
                 transaction_simulate_credit_authorization_params.TransactionSimulateCreditAuthorizationParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateCreditAuthorizationResponse,
         )
@@ -626,6 +668,7 @@ class Transactions(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateCreditAuthorizationAdviceResponse:
         """Simulates a credit authorization advice from the card network.
 
@@ -664,6 +707,8 @@ class Transactions(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/credit_authorization_advice",
@@ -682,7 +727,11 @@ class Transactions(SyncAPIResource):
                 transaction_simulate_credit_authorization_advice_params.TransactionSimulateCreditAuthorizationAdviceParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateCreditAuthorizationAdviceResponse,
         )
@@ -701,6 +750,7 @@ class Transactions(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateReturnResponse:
         """Returns, or refunds, an amount back to a card.
 
@@ -730,6 +780,8 @@ class Transactions(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/return",
@@ -744,7 +796,11 @@ class Transactions(SyncAPIResource):
                 transaction_simulate_return_params.TransactionSimulateReturnParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateReturnResponse,
         )
@@ -759,6 +815,7 @@ class Transactions(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateReturnReversalResponse:
         """Reverses a return, i.e.
 
@@ -776,6 +833,8 @@ class Transactions(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/return_reversal",
@@ -783,7 +842,11 @@ class Transactions(SyncAPIResource):
                 {"token": token}, transaction_simulate_return_reversal_params.TransactionSimulateReturnReversalParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateReturnReversalResponse,
         )
@@ -800,6 +863,7 @@ class Transactions(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateVoidResponse:
         """Voids a pending authorization.
 
@@ -828,6 +892,8 @@ class Transactions(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/void",
@@ -840,7 +906,11 @@ class Transactions(SyncAPIResource):
                 transaction_simulate_void_params.TransactionSimulateVoidParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateVoidResponse,
         )
@@ -1001,6 +1071,7 @@ class AsyncTransactions(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Expire authorization
@@ -1013,6 +1084,8 @@ class AsyncTransactions(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not transaction_token:
             raise ValueError(f"Expected a non-empty value for `transaction_token` but received {transaction_token!r}")
@@ -1021,7 +1094,11 @@ class AsyncTransactions(AsyncAPIResource):
                 "/v1/transactions/{transaction_token}/expire_authorization", transaction_token=transaction_token
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -1037,6 +1114,7 @@ class AsyncTransactions(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """Route a card transaction to a financial account.
 
@@ -1053,6 +1131,8 @@ class AsyncTransactions(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not transaction_token:
             raise ValueError(f"Expected a non-empty value for `transaction_token` but received {transaction_token!r}")
@@ -1062,7 +1142,11 @@ class AsyncTransactions(AsyncAPIResource):
                 {"financial_account_token": financial_account_token}, transaction_route_params.TransactionRouteParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -1098,6 +1182,7 @@ class AsyncTransactions(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateAuthorizationResponse:
         """
         Simulates an authorization request from the card network as if it came from a
@@ -1180,6 +1265,8 @@ class AsyncTransactions(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/authorize",
@@ -1204,7 +1291,11 @@ class AsyncTransactions(AsyncAPIResource):
                 transaction_simulate_authorization_params.TransactionSimulateAuthorizationParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateAuthorizationResponse,
         )
@@ -1220,6 +1311,7 @@ class AsyncTransactions(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateAuthorizationAdviceResponse:
         """
         Simulates an authorization advice from the card network as if it came from a
@@ -1239,6 +1331,8 @@ class AsyncTransactions(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/authorization_advice",
@@ -1250,7 +1344,11 @@ class AsyncTransactions(AsyncAPIResource):
                 transaction_simulate_authorization_advice_params.TransactionSimulateAuthorizationAdviceParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateAuthorizationAdviceResponse,
         )
@@ -1266,6 +1364,7 @@ class AsyncTransactions(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateClearingResponse:
         """Clears an existing authorization, either debit or credit.
 
@@ -1298,6 +1397,8 @@ class AsyncTransactions(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/clearing",
@@ -1309,7 +1410,11 @@ class AsyncTransactions(AsyncAPIResource):
                 transaction_simulate_clearing_params.TransactionSimulateClearingParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateClearingResponse,
         )
@@ -1333,6 +1438,7 @@ class AsyncTransactions(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateCreditAuthorizationResponse:
         """Simulates a credit authorization advice from the card network.
 
@@ -1371,6 +1477,8 @@ class AsyncTransactions(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/credit_authorization_advice",
@@ -1389,7 +1497,11 @@ class AsyncTransactions(AsyncAPIResource):
                 transaction_simulate_credit_authorization_params.TransactionSimulateCreditAuthorizationParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateCreditAuthorizationResponse,
         )
@@ -1412,6 +1524,7 @@ class AsyncTransactions(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateCreditAuthorizationAdviceResponse:
         """Simulates a credit authorization advice from the card network.
 
@@ -1450,6 +1563,8 @@ class AsyncTransactions(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/credit_authorization_advice",
@@ -1468,7 +1583,11 @@ class AsyncTransactions(AsyncAPIResource):
                 transaction_simulate_credit_authorization_advice_params.TransactionSimulateCreditAuthorizationAdviceParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateCreditAuthorizationAdviceResponse,
         )
@@ -1487,6 +1606,7 @@ class AsyncTransactions(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateReturnResponse:
         """Returns, or refunds, an amount back to a card.
 
@@ -1516,6 +1636,8 @@ class AsyncTransactions(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/return",
@@ -1530,7 +1652,11 @@ class AsyncTransactions(AsyncAPIResource):
                 transaction_simulate_return_params.TransactionSimulateReturnParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateReturnResponse,
         )
@@ -1545,6 +1671,7 @@ class AsyncTransactions(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateReturnReversalResponse:
         """Reverses a return, i.e.
 
@@ -1562,6 +1689,8 @@ class AsyncTransactions(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/return_reversal",
@@ -1569,7 +1698,11 @@ class AsyncTransactions(AsyncAPIResource):
                 {"token": token}, transaction_simulate_return_reversal_params.TransactionSimulateReturnReversalParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateReturnReversalResponse,
         )
@@ -1586,6 +1719,7 @@ class AsyncTransactions(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> TransactionSimulateVoidResponse:
         """Voids a pending authorization.
 
@@ -1614,6 +1748,8 @@ class AsyncTransactions(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/void",
@@ -1626,7 +1762,11 @@ class AsyncTransactions(AsyncAPIResource):
                 transaction_simulate_void_params.TransactionSimulateVoidParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=TransactionSimulateVoidResponse,
         )

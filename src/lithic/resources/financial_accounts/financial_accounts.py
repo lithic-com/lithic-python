@@ -168,6 +168,7 @@ class FinancialAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> FinancialAccount:
         """
         Create a new financial account
@@ -180,6 +181,8 @@ class FinancialAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/financial_accounts",
@@ -193,7 +196,11 @@ class FinancialAccounts(SyncAPIResource):
                 financial_account_create_params.FinancialAccountCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=FinancialAccount,
         )
@@ -246,6 +253,7 @@ class FinancialAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> FinancialAccount:
         """
         Update a financial account
@@ -258,6 +266,8 @@ class FinancialAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -269,7 +279,11 @@ class FinancialAccounts(SyncAPIResource):
             ),
             body=maybe_transform({"nickname": nickname}, financial_account_update_params.FinancialAccountUpdateParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=FinancialAccount,
         )
@@ -337,6 +351,7 @@ class FinancialAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Register account number
@@ -349,6 +364,8 @@ class FinancialAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -364,7 +381,11 @@ class FinancialAccounts(SyncAPIResource):
                 financial_account_register_account_number_params.FinancialAccountRegisterAccountNumberParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -391,6 +412,7 @@ class FinancialAccounts(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> FinancialAccount:
         """
         Update financial account status
@@ -409,6 +431,8 @@ class FinancialAccounts(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -428,7 +452,11 @@ class FinancialAccounts(SyncAPIResource):
                 financial_account_update_status_params.FinancialAccountUpdateStatusParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=FinancialAccount,
         )
@@ -503,6 +531,7 @@ class AsyncFinancialAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> FinancialAccount:
         """
         Create a new financial account
@@ -515,6 +544,8 @@ class AsyncFinancialAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/financial_accounts",
@@ -528,7 +559,11 @@ class AsyncFinancialAccounts(AsyncAPIResource):
                 financial_account_create_params.FinancialAccountCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=FinancialAccount,
         )
@@ -581,6 +616,7 @@ class AsyncFinancialAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> FinancialAccount:
         """
         Update a financial account
@@ -593,6 +629,8 @@ class AsyncFinancialAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -606,7 +644,11 @@ class AsyncFinancialAccounts(AsyncAPIResource):
                 {"nickname": nickname}, financial_account_update_params.FinancialAccountUpdateParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=FinancialAccount,
         )
@@ -674,6 +716,7 @@ class AsyncFinancialAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Register account number
@@ -686,6 +729,8 @@ class AsyncFinancialAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -701,7 +746,11 @@ class AsyncFinancialAccounts(AsyncAPIResource):
                 financial_account_register_account_number_params.FinancialAccountRegisterAccountNumberParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -728,6 +777,7 @@ class AsyncFinancialAccounts(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> FinancialAccount:
         """
         Update financial account status
@@ -746,6 +796,8 @@ class AsyncFinancialAccounts(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -765,7 +817,11 @@ class AsyncFinancialAccounts(AsyncAPIResource):
                 financial_account_update_status_params.FinancialAccountUpdateStatusParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=FinancialAccount,
         )

@@ -89,6 +89,7 @@ class AccountHolders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderCreateResponse:
         """
         Create an account holder and initiate the appropriate onboarding workflow.
@@ -152,6 +153,8 @@ class AccountHolders(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -175,6 +178,7 @@ class AccountHolders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderCreateResponse:
         """
         Create an account holder and initiate the appropriate onboarding workflow.
@@ -230,6 +234,8 @@ class AccountHolders(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -248,6 +254,7 @@ class AccountHolders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderCreateResponse:
         """
         Create an account holder and initiate the appropriate onboarding workflow.
@@ -284,6 +291,8 @@ class AccountHolders(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -306,6 +315,7 @@ class AccountHolders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderCreateResponse:
         """
         Create an account holder and initiate the appropriate onboarding workflow.
@@ -347,6 +357,8 @@ class AccountHolders(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -401,6 +413,7 @@ class AccountHolders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderCreateResponse:
         if not is_given(timeout) and self._client.timeout == DEFAULT_TIMEOUT:
             timeout = 300
@@ -431,7 +444,11 @@ class AccountHolders(SyncAPIResource):
                 account_holder_create_params.AccountHolderCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=AccountHolderCreateResponse,
         )
@@ -491,6 +508,7 @@ class AccountHolders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderUpdateResponse:
         """
         Update the information associated with a particular account holder (including
@@ -543,6 +561,8 @@ class AccountHolders(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -559,6 +579,7 @@ class AccountHolders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderUpdateResponse:
         """
         Update the information associated with a particular account holder (including
@@ -586,6 +607,8 @@ class AccountHolders(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -607,6 +630,7 @@ class AccountHolders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderUpdateResponse:
         """
         Update the information associated with a particular account holder (including
@@ -647,6 +671,8 @@ class AccountHolders(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -676,6 +702,7 @@ class AccountHolders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderUpdateResponse:
         if not account_holder_token:
             raise ValueError(
@@ -706,7 +733,11 @@ class AccountHolders(SyncAPIResource):
                     account_holder_update_params.AccountHolderUpdateParams,
                 ),
                 options=make_request_options(
-                    extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    idempotency_key=idempotency_key,
                 ),
                 cast_to=cast(
                     Any, AccountHolderUpdateResponse
@@ -938,6 +969,7 @@ class AccountHolders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Document:
         """
         Simulates a review for an account holder document upload.
@@ -959,6 +991,8 @@ class AccountHolders(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/account_holders/enrollment_document_review",
@@ -972,7 +1006,11 @@ class AccountHolders(SyncAPIResource):
                 account_holder_simulate_enrollment_document_review_params.AccountHolderSimulateEnrollmentDocumentReviewParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Document,
         )
@@ -1010,6 +1048,7 @@ class AccountHolders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderSimulateEnrollmentReviewResponse:
         """Simulates an enrollment review for an account holder.
 
@@ -1031,6 +1070,8 @@ class AccountHolders(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/account_holders/enrollment_review",
@@ -1043,7 +1084,11 @@ class AccountHolders(SyncAPIResource):
                 account_holder_simulate_enrollment_review_params.AccountHolderSimulateEnrollmentReviewParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=AccountHolderSimulateEnrollmentReviewResponse,
         )
@@ -1080,6 +1125,7 @@ class AccountHolders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Document:
         """
         Use this endpoint to identify which type of supported government-issued
@@ -1113,6 +1159,8 @@ class AccountHolders(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not account_holder_token:
             raise ValueError(
@@ -1130,7 +1178,11 @@ class AccountHolders(SyncAPIResource):
                 account_holder_upload_document_params.AccountHolderUploadDocumentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Document,
         )
@@ -1180,6 +1232,7 @@ class AsyncAccountHolders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderCreateResponse:
         """
         Create an account holder and initiate the appropriate onboarding workflow.
@@ -1243,6 +1296,8 @@ class AsyncAccountHolders(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -1266,6 +1321,7 @@ class AsyncAccountHolders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderCreateResponse:
         """
         Create an account holder and initiate the appropriate onboarding workflow.
@@ -1321,6 +1377,8 @@ class AsyncAccountHolders(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -1339,6 +1397,7 @@ class AsyncAccountHolders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderCreateResponse:
         """
         Create an account holder and initiate the appropriate onboarding workflow.
@@ -1375,6 +1434,8 @@ class AsyncAccountHolders(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -1397,6 +1458,7 @@ class AsyncAccountHolders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderCreateResponse:
         """
         Create an account holder and initiate the appropriate onboarding workflow.
@@ -1438,6 +1500,8 @@ class AsyncAccountHolders(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -1492,6 +1556,7 @@ class AsyncAccountHolders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderCreateResponse:
         if not is_given(timeout) and self._client.timeout == DEFAULT_TIMEOUT:
             timeout = 300
@@ -1522,7 +1587,11 @@ class AsyncAccountHolders(AsyncAPIResource):
                 account_holder_create_params.AccountHolderCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=AccountHolderCreateResponse,
         )
@@ -1582,6 +1651,7 @@ class AsyncAccountHolders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderUpdateResponse:
         """
         Update the information associated with a particular account holder (including
@@ -1634,6 +1704,8 @@ class AsyncAccountHolders(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -1650,6 +1722,7 @@ class AsyncAccountHolders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderUpdateResponse:
         """
         Update the information associated with a particular account holder (including
@@ -1677,6 +1750,8 @@ class AsyncAccountHolders(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -1698,6 +1773,7 @@ class AsyncAccountHolders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderUpdateResponse:
         """
         Update the information associated with a particular account holder (including
@@ -1738,6 +1814,8 @@ class AsyncAccountHolders(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         ...
 
@@ -1767,6 +1845,7 @@ class AsyncAccountHolders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderUpdateResponse:
         if not account_holder_token:
             raise ValueError(
@@ -1797,7 +1876,11 @@ class AsyncAccountHolders(AsyncAPIResource):
                     account_holder_update_params.AccountHolderUpdateParams,
                 ),
                 options=make_request_options(
-                    extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    idempotency_key=idempotency_key,
                 ),
                 cast_to=cast(
                     Any, AccountHolderUpdateResponse
@@ -2029,6 +2112,7 @@ class AsyncAccountHolders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Document:
         """
         Simulates a review for an account holder document upload.
@@ -2050,6 +2134,8 @@ class AsyncAccountHolders(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/account_holders/enrollment_document_review",
@@ -2063,7 +2149,11 @@ class AsyncAccountHolders(AsyncAPIResource):
                 account_holder_simulate_enrollment_document_review_params.AccountHolderSimulateEnrollmentDocumentReviewParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Document,
         )
@@ -2101,6 +2191,7 @@ class AsyncAccountHolders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderSimulateEnrollmentReviewResponse:
         """Simulates an enrollment review for an account holder.
 
@@ -2122,6 +2213,8 @@ class AsyncAccountHolders(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/account_holders/enrollment_review",
@@ -2134,7 +2227,11 @@ class AsyncAccountHolders(AsyncAPIResource):
                 account_holder_simulate_enrollment_review_params.AccountHolderSimulateEnrollmentReviewParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=AccountHolderSimulateEnrollmentReviewResponse,
         )
@@ -2171,6 +2268,7 @@ class AsyncAccountHolders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Document:
         """
         Use this endpoint to identify which type of supported government-issued
@@ -2204,6 +2302,8 @@ class AsyncAccountHolders(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not account_holder_token:
             raise ValueError(
@@ -2221,7 +2321,11 @@ class AsyncAccountHolders(AsyncAPIResource):
                 account_holder_upload_document_params.AccountHolderUploadDocumentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Document,
         )

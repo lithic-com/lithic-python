@@ -75,6 +75,7 @@ class ExternalPayments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalPayment:
         """
         Create external payment
@@ -90,6 +91,8 @@ class ExternalPayments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/external_payments",
@@ -108,7 +111,11 @@ class ExternalPayments(SyncAPIResource):
                 external_payment_create_params.ExternalPaymentCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalPayment,
         )
@@ -254,6 +261,7 @@ class ExternalPayments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalPayment:
         """
         Cancel external payment
@@ -266,6 +274,8 @@ class ExternalPayments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_payment_token:
             raise ValueError(
@@ -283,7 +293,11 @@ class ExternalPayments(SyncAPIResource):
                 external_payment_cancel_params.ExternalPaymentCancelParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalPayment,
         )
@@ -300,6 +314,7 @@ class ExternalPayments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalPayment:
         """
         Release external payment
@@ -312,6 +327,8 @@ class ExternalPayments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_payment_token:
             raise ValueError(
@@ -329,7 +346,11 @@ class ExternalPayments(SyncAPIResource):
                 external_payment_release_params.ExternalPaymentReleaseParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalPayment,
         )
@@ -346,6 +367,7 @@ class ExternalPayments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalPayment:
         """
         Reverse external payment
@@ -358,6 +380,8 @@ class ExternalPayments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_payment_token:
             raise ValueError(
@@ -375,7 +399,11 @@ class ExternalPayments(SyncAPIResource):
                 external_payment_reverse_params.ExternalPaymentReverseParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalPayment,
         )
@@ -393,6 +421,7 @@ class ExternalPayments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalPayment:
         """
         Settle external payment
@@ -405,6 +434,8 @@ class ExternalPayments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_payment_token:
             raise ValueError(
@@ -423,7 +454,11 @@ class ExternalPayments(SyncAPIResource):
                 external_payment_settle_params.ExternalPaymentSettleParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalPayment,
         )
@@ -475,6 +510,7 @@ class AsyncExternalPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalPayment:
         """
         Create external payment
@@ -490,6 +526,8 @@ class AsyncExternalPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/external_payments",
@@ -508,7 +546,11 @@ class AsyncExternalPayments(AsyncAPIResource):
                 external_payment_create_params.ExternalPaymentCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalPayment,
         )
@@ -654,6 +696,7 @@ class AsyncExternalPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalPayment:
         """
         Cancel external payment
@@ -666,6 +709,8 @@ class AsyncExternalPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_payment_token:
             raise ValueError(
@@ -683,7 +728,11 @@ class AsyncExternalPayments(AsyncAPIResource):
                 external_payment_cancel_params.ExternalPaymentCancelParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalPayment,
         )
@@ -700,6 +749,7 @@ class AsyncExternalPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalPayment:
         """
         Release external payment
@@ -712,6 +762,8 @@ class AsyncExternalPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_payment_token:
             raise ValueError(
@@ -729,7 +781,11 @@ class AsyncExternalPayments(AsyncAPIResource):
                 external_payment_release_params.ExternalPaymentReleaseParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalPayment,
         )
@@ -746,6 +802,7 @@ class AsyncExternalPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalPayment:
         """
         Reverse external payment
@@ -758,6 +815,8 @@ class AsyncExternalPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_payment_token:
             raise ValueError(
@@ -775,7 +834,11 @@ class AsyncExternalPayments(AsyncAPIResource):
                 external_payment_reverse_params.ExternalPaymentReverseParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalPayment,
         )
@@ -793,6 +856,7 @@ class AsyncExternalPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ExternalPayment:
         """
         Settle external payment
@@ -805,6 +869,8 @@ class AsyncExternalPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not external_payment_token:
             raise ValueError(
@@ -823,7 +889,11 @@ class AsyncExternalPayments(AsyncAPIResource):
                 external_payment_settle_params.ExternalPaymentSettleParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ExternalPayment,
         )

@@ -78,6 +78,7 @@ class Payments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentCreateResponse:
         """
         Initiates an ACH payment between a financial account and an external bank
@@ -102,6 +103,8 @@ class Payments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/payments",
@@ -121,7 +124,11 @@ class Payments(SyncAPIResource):
                 payment_create_params.PaymentCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentCreateResponse,
         )
@@ -250,6 +257,7 @@ class Payments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentCreateStablecoinResponse:
         """
         Initiates a stablecoin payout from a financial account to a registered
@@ -295,6 +303,8 @@ class Payments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/payments/stablecoin",
@@ -311,7 +321,11 @@ class Payments(SyncAPIResource):
                 payment_create_stablecoin_params.PaymentCreateStablecoinParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentCreateStablecoinResponse,
         )
@@ -327,6 +341,7 @@ class Payments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentRetryResponse:
         """
         Retry an origination which has been returned.
@@ -343,6 +358,8 @@ class Payments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not payment_token:
             raise ValueError(f"Expected a non-empty value for `payment_token` but received {payment_token!r}")
@@ -350,7 +367,11 @@ class Payments(SyncAPIResource):
             path_template("/v1/payments/{payment_token}/retry", payment_token=payment_token),
             body=maybe_transform({"method": method}, payment_retry_params.PaymentRetryParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentRetryResponse,
         )
@@ -370,6 +391,7 @@ class Payments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Payment:
         """Return an ACH payment with a specified return reason code.
 
@@ -411,6 +433,8 @@ class Payments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not payment_token:
             raise ValueError(f"Expected a non-empty value for `payment_token` but received {payment_token!r}")
@@ -427,7 +451,11 @@ class Payments(SyncAPIResource):
                 payment_return_params.PaymentReturnParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Payment,
         )
@@ -462,6 +490,7 @@ class Payments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentSimulateActionResponse:
         """
         Simulate payment lifecycle event
@@ -484,6 +513,8 @@ class Payments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not payment_token:
             raise ValueError(f"Expected a non-empty value for `payment_token` but received {payment_token!r}")
@@ -500,7 +531,11 @@ class Payments(SyncAPIResource):
                 payment_simulate_action_params.PaymentSimulateActionParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentSimulateActionResponse,
         )
@@ -519,6 +554,7 @@ class Payments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentSimulateReceiptResponse:
         """
         Simulates a receipt of a Payment.
@@ -541,6 +577,8 @@ class Payments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/payments/receipt",
@@ -555,7 +593,11 @@ class Payments(SyncAPIResource):
                 payment_simulate_receipt_params.PaymentSimulateReceiptParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentSimulateReceiptResponse,
         )
@@ -570,6 +612,7 @@ class Payments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentSimulateReleaseResponse:
         """
         Simulates a release of a Payment.
@@ -584,6 +627,8 @@ class Payments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/payments/release",
@@ -591,7 +636,11 @@ class Payments(SyncAPIResource):
                 {"payment_token": payment_token}, payment_simulate_release_params.PaymentSimulateReleaseParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentSimulateReleaseResponse,
         )
@@ -607,6 +656,7 @@ class Payments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentSimulateReturnResponse:
         """
         Simulates a return of a Payment.
@@ -623,6 +673,8 @@ class Payments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/payments/return",
@@ -634,7 +686,11 @@ class Payments(SyncAPIResource):
                 payment_simulate_return_params.PaymentSimulateReturnParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentSimulateReturnResponse,
         )
@@ -679,6 +735,7 @@ class AsyncPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentCreateResponse:
         """
         Initiates an ACH payment between a financial account and an external bank
@@ -703,6 +760,8 @@ class AsyncPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/payments",
@@ -722,7 +781,11 @@ class AsyncPayments(AsyncAPIResource):
                 payment_create_params.PaymentCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentCreateResponse,
         )
@@ -851,6 +914,7 @@ class AsyncPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentCreateStablecoinResponse:
         """
         Initiates a stablecoin payout from a financial account to a registered
@@ -896,6 +960,8 @@ class AsyncPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/payments/stablecoin",
@@ -912,7 +978,11 @@ class AsyncPayments(AsyncAPIResource):
                 payment_create_stablecoin_params.PaymentCreateStablecoinParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentCreateStablecoinResponse,
         )
@@ -928,6 +998,7 @@ class AsyncPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentRetryResponse:
         """
         Retry an origination which has been returned.
@@ -944,6 +1015,8 @@ class AsyncPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not payment_token:
             raise ValueError(f"Expected a non-empty value for `payment_token` but received {payment_token!r}")
@@ -951,7 +1024,11 @@ class AsyncPayments(AsyncAPIResource):
             path_template("/v1/payments/{payment_token}/retry", payment_token=payment_token),
             body=await async_maybe_transform({"method": method}, payment_retry_params.PaymentRetryParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentRetryResponse,
         )
@@ -971,6 +1048,7 @@ class AsyncPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Payment:
         """Return an ACH payment with a specified return reason code.
 
@@ -1012,6 +1090,8 @@ class AsyncPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not payment_token:
             raise ValueError(f"Expected a non-empty value for `payment_token` but received {payment_token!r}")
@@ -1028,7 +1108,11 @@ class AsyncPayments(AsyncAPIResource):
                 payment_return_params.PaymentReturnParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Payment,
         )
@@ -1063,6 +1147,7 @@ class AsyncPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentSimulateActionResponse:
         """
         Simulate payment lifecycle event
@@ -1085,6 +1170,8 @@ class AsyncPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not payment_token:
             raise ValueError(f"Expected a non-empty value for `payment_token` but received {payment_token!r}")
@@ -1101,7 +1188,11 @@ class AsyncPayments(AsyncAPIResource):
                 payment_simulate_action_params.PaymentSimulateActionParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentSimulateActionResponse,
         )
@@ -1120,6 +1211,7 @@ class AsyncPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentSimulateReceiptResponse:
         """
         Simulates a receipt of a Payment.
@@ -1142,6 +1234,8 @@ class AsyncPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/payments/receipt",
@@ -1156,7 +1250,11 @@ class AsyncPayments(AsyncAPIResource):
                 payment_simulate_receipt_params.PaymentSimulateReceiptParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentSimulateReceiptResponse,
         )
@@ -1171,6 +1269,7 @@ class AsyncPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentSimulateReleaseResponse:
         """
         Simulates a release of a Payment.
@@ -1185,6 +1284,8 @@ class AsyncPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/payments/release",
@@ -1192,7 +1293,11 @@ class AsyncPayments(AsyncAPIResource):
                 {"payment_token": payment_token}, payment_simulate_release_params.PaymentSimulateReleaseParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentSimulateReleaseResponse,
         )
@@ -1208,6 +1313,7 @@ class AsyncPayments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentSimulateReturnResponse:
         """
         Simulates a return of a Payment.
@@ -1224,6 +1330,8 @@ class AsyncPayments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/payments/return",
@@ -1235,7 +1343,11 @@ class AsyncPayments(AsyncAPIResource):
                 payment_simulate_return_params.PaymentSimulateReturnParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentSimulateReturnResponse,
         )

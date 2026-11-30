@@ -232,6 +232,8 @@ class Lithic(SyncAPIClient):
             _strict_response_validation=_strict_response_validation,
         )
 
+        self._idempotency_header = "Idempotency-Key"
+
     @cached_property
     def accounts(self) -> Accounts:
         from .resources.accounts import Accounts
@@ -679,6 +681,8 @@ class AsyncLithic(AsyncAPIClient):
             custom_query=default_query,
             _strict_response_validation=_strict_response_validation,
         )
+
+        self._idempotency_header = "Idempotency-Key"
 
     @cached_property
     def accounts(self) -> AsyncAccounts:

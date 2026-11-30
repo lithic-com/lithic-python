@@ -60,6 +60,7 @@ class InterestTierScheduleResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> InterestTierSchedule:
         """
         Create a new interest tier schedule entry for a supported financial account
@@ -83,6 +84,8 @@ class InterestTierScheduleResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -104,7 +107,11 @@ class InterestTierScheduleResource(SyncAPIResource):
                 interest_tier_schedule_create_params.InterestTierScheduleCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=InterestTierSchedule,
         )
@@ -165,6 +172,7 @@ class InterestTierScheduleResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> InterestTierSchedule:
         """
         Update an existing interest tier schedule
@@ -184,6 +192,8 @@ class InterestTierScheduleResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -206,7 +216,11 @@ class InterestTierScheduleResource(SyncAPIResource):
                 interest_tier_schedule_update_params.InterestTierScheduleUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=InterestTierSchedule,
         )
@@ -290,6 +304,7 @@ class InterestTierScheduleResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Delete an interest tier schedule entry.
@@ -317,6 +332,8 @@ class InterestTierScheduleResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -331,7 +348,11 @@ class InterestTierScheduleResource(SyncAPIResource):
                 effective_date=effective_date,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -372,6 +393,7 @@ class AsyncInterestTierScheduleResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> InterestTierSchedule:
         """
         Create a new interest tier schedule entry for a supported financial account
@@ -395,6 +417,8 @@ class AsyncInterestTierScheduleResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -416,7 +440,11 @@ class AsyncInterestTierScheduleResource(AsyncAPIResource):
                 interest_tier_schedule_create_params.InterestTierScheduleCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=InterestTierSchedule,
         )
@@ -477,6 +505,7 @@ class AsyncInterestTierScheduleResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> InterestTierSchedule:
         """
         Update an existing interest tier schedule
@@ -496,6 +525,8 @@ class AsyncInterestTierScheduleResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -518,7 +549,11 @@ class AsyncInterestTierScheduleResource(AsyncAPIResource):
                 interest_tier_schedule_update_params.InterestTierScheduleUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=InterestTierSchedule,
         )
@@ -602,6 +637,7 @@ class AsyncInterestTierScheduleResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Delete an interest tier schedule entry.
@@ -629,6 +665,8 @@ class AsyncInterestTierScheduleResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -643,7 +681,11 @@ class AsyncInterestTierScheduleResource(AsyncAPIResource):
                 effective_date=effective_date,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )

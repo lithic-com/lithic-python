@@ -49,6 +49,7 @@ class Comments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CaseActivityEntry:
         """
         Adds a comment to a case.
@@ -67,6 +68,8 @@ class Comments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not case_token:
             raise ValueError(f"Expected a non-empty value for `case_token` but received {case_token!r}")
@@ -80,7 +83,11 @@ class Comments(SyncAPIResource):
                 comment_create_params.CommentCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CaseActivityEntry,
         )
@@ -98,6 +105,7 @@ class Comments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CaseActivityEntry:
         """
         Edits an existing comment on a case.
@@ -116,6 +124,8 @@ class Comments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not case_token:
             raise ValueError(f"Expected a non-empty value for `case_token` but received {case_token!r}")
@@ -135,7 +145,11 @@ class Comments(SyncAPIResource):
                 comment_update_params.CommentUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CaseActivityEntry,
         )
@@ -151,6 +165,7 @@ class Comments(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Deletes a comment from a case.
@@ -163,6 +178,8 @@ class Comments(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not case_token:
             raise ValueError(f"Expected a non-empty value for `case_token` but received {case_token!r}")
@@ -175,7 +192,11 @@ class Comments(SyncAPIResource):
                 comment_token=comment_token,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -213,6 +234,7 @@ class AsyncComments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CaseActivityEntry:
         """
         Adds a comment to a case.
@@ -231,6 +253,8 @@ class AsyncComments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not case_token:
             raise ValueError(f"Expected a non-empty value for `case_token` but received {case_token!r}")
@@ -244,7 +268,11 @@ class AsyncComments(AsyncAPIResource):
                 comment_create_params.CommentCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CaseActivityEntry,
         )
@@ -262,6 +290,7 @@ class AsyncComments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CaseActivityEntry:
         """
         Edits an existing comment on a case.
@@ -280,6 +309,8 @@ class AsyncComments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not case_token:
             raise ValueError(f"Expected a non-empty value for `case_token` but received {case_token!r}")
@@ -299,7 +330,11 @@ class AsyncComments(AsyncAPIResource):
                 comment_update_params.CommentUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CaseActivityEntry,
         )
@@ -315,6 +350,7 @@ class AsyncComments(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Deletes a comment from a case.
@@ -327,6 +363,8 @@ class AsyncComments(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not case_token:
             raise ValueError(f"Expected a non-empty value for `case_token` but received {case_token!r}")
@@ -339,7 +377,11 @@ class AsyncComments(AsyncAPIResource):
                 comment_token=comment_token,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )

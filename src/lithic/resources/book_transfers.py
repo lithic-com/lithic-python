@@ -118,6 +118,7 @@ class BookTransfers(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BookTransferResponse:
         """
         Book transfer funds between two financial accounts or between a financial
@@ -155,6 +156,8 @@ class BookTransfers(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/book_transfers",
@@ -175,7 +178,11 @@ class BookTransfers(SyncAPIResource):
                 book_transfer_create_params.BookTransferCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BookTransferResponse,
         )
@@ -323,6 +330,7 @@ class BookTransfers(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BookTransferResponse:
         """
         Retry a book transfer that has been declined
@@ -338,6 +346,8 @@ class BookTransfers(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not book_transfer_token:
             raise ValueError(
@@ -347,7 +357,11 @@ class BookTransfers(SyncAPIResource):
             path_template("/v1/book_transfers/{book_transfer_token}/retry", book_transfer_token=book_transfer_token),
             body=maybe_transform({"retry_token": retry_token}, book_transfer_retry_params.BookTransferRetryParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BookTransferResponse,
         )
@@ -363,6 +377,7 @@ class BookTransfers(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BookTransferResponse:
         """
         Reverse a book transfer
@@ -377,6 +392,8 @@ class BookTransfers(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not book_transfer_token:
             raise ValueError(
@@ -386,7 +403,11 @@ class BookTransfers(SyncAPIResource):
             path_template("/v1/book_transfers/{book_transfer_token}/reverse", book_transfer_token=book_transfer_token),
             body=maybe_transform({"memo": memo}, book_transfer_reverse_params.BookTransferReverseParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BookTransferResponse,
         )
@@ -483,6 +504,7 @@ class AsyncBookTransfers(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BookTransferResponse:
         """
         Book transfer funds between two financial accounts or between a financial
@@ -520,6 +542,8 @@ class AsyncBookTransfers(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/book_transfers",
@@ -540,7 +564,11 @@ class AsyncBookTransfers(AsyncAPIResource):
                 book_transfer_create_params.BookTransferCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BookTransferResponse,
         )
@@ -688,6 +716,7 @@ class AsyncBookTransfers(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BookTransferResponse:
         """
         Retry a book transfer that has been declined
@@ -703,6 +732,8 @@ class AsyncBookTransfers(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not book_transfer_token:
             raise ValueError(
@@ -714,7 +745,11 @@ class AsyncBookTransfers(AsyncAPIResource):
                 {"retry_token": retry_token}, book_transfer_retry_params.BookTransferRetryParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BookTransferResponse,
         )
@@ -730,6 +765,7 @@ class AsyncBookTransfers(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BookTransferResponse:
         """
         Reverse a book transfer
@@ -744,6 +780,8 @@ class AsyncBookTransfers(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not book_transfer_token:
             raise ValueError(
@@ -753,7 +791,11 @@ class AsyncBookTransfers(AsyncAPIResource):
             path_template("/v1/book_transfers/{book_transfer_token}/reverse", book_transfer_token=book_transfer_token),
             body=await async_maybe_transform({"memo": memo}, book_transfer_reverse_params.BookTransferReverseParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BookTransferResponse,
         )

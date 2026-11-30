@@ -57,6 +57,7 @@ class Holds(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Hold:
         """Create a hold on a financial account.
 
@@ -82,6 +83,8 @@ class Holds(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -103,7 +106,11 @@ class Holds(SyncAPIResource):
                 hold_create_params.HoldCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Hold,
         )
@@ -227,6 +234,7 @@ class Holds(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Hold:
         """Void an active hold.
 
@@ -243,6 +251,8 @@ class Holds(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not hold_token:
             raise ValueError(f"Expected a non-empty value for `hold_token` but received {hold_token!r}")
@@ -250,7 +260,11 @@ class Holds(SyncAPIResource):
             path_template("/v1/holds/{hold_token}/void", hold_token=hold_token),
             body=maybe_transform({"memo": memo}, hold_void_params.HoldVoidParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Hold,
         )
@@ -291,6 +305,7 @@ class AsyncHolds(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Hold:
         """Create a hold on a financial account.
 
@@ -316,6 +331,8 @@ class AsyncHolds(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not financial_account_token:
             raise ValueError(
@@ -337,7 +354,11 @@ class AsyncHolds(AsyncAPIResource):
                 hold_create_params.HoldCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Hold,
         )
@@ -461,6 +482,7 @@ class AsyncHolds(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Hold:
         """Void an active hold.
 
@@ -477,6 +499,8 @@ class AsyncHolds(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not hold_token:
             raise ValueError(f"Expected a non-empty value for `hold_token` but received {hold_token!r}")
@@ -484,7 +508,11 @@ class AsyncHolds(AsyncAPIResource):
             path_template("/v1/holds/{hold_token}/void", hold_token=hold_token),
             body=await async_maybe_transform({"memo": memo}, hold_void_params.HoldVoidParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Hold,
         )

@@ -58,6 +58,7 @@ class Entities(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EntityCreateResponse:
         """
         Create a new beneficial owner individual or replace the control person entity on
@@ -96,6 +97,8 @@ class Entities(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not account_holder_token:
             raise ValueError(
@@ -119,7 +122,11 @@ class Entities(SyncAPIResource):
                 entity_create_params.EntityCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EntityCreateResponse,
         )
@@ -135,6 +142,7 @@ class Entities(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderEntity:
         """Deactivate a beneficial owner individual on an existing KYB account holder.
 
@@ -149,6 +157,8 @@ class Entities(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not account_holder_token:
             raise ValueError(
@@ -163,7 +173,11 @@ class Entities(SyncAPIResource):
                 entity_token=entity_token,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=AccountHolderEntity,
         )
@@ -207,6 +221,7 @@ class AsyncEntities(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EntityCreateResponse:
         """
         Create a new beneficial owner individual or replace the control person entity on
@@ -245,6 +260,8 @@ class AsyncEntities(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not account_holder_token:
             raise ValueError(
@@ -268,7 +285,11 @@ class AsyncEntities(AsyncAPIResource):
                 entity_create_params.EntityCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EntityCreateResponse,
         )
@@ -284,6 +305,7 @@ class AsyncEntities(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AccountHolderEntity:
         """Deactivate a beneficial owner individual on an existing KYB account holder.
 
@@ -298,6 +320,8 @@ class AsyncEntities(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not account_holder_token:
             raise ValueError(
@@ -312,7 +336,11 @@ class AsyncEntities(AsyncAPIResource):
                 entity_token=entity_token,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=AccountHolderEntity,
         )

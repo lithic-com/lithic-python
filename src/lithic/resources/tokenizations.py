@@ -164,6 +164,7 @@ class Tokenizations(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """This endpoint is used to ask the card network to activate a tokenization.
 
@@ -184,13 +185,19 @@ class Tokenizations(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not tokenization_token:
             raise ValueError(f"Expected a non-empty value for `tokenization_token` but received {tokenization_token!r}")
         return self._post(
             path_template("/v1/tokenizations/{tokenization_token}/activate", tokenization_token=tokenization_token),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -205,6 +212,7 @@ class Tokenizations(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """This endpoint is used to ask the card network to deactivate a tokenization.
 
@@ -226,13 +234,19 @@ class Tokenizations(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not tokenization_token:
             raise ValueError(f"Expected a non-empty value for `tokenization_token` but received {tokenization_token!r}")
         return self._post(
             path_template("/v1/tokenizations/{tokenization_token}/deactivate", tokenization_token=tokenization_token),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -247,6 +261,7 @@ class Tokenizations(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """This endpoint is used to ask the card network to pause a tokenization.
 
@@ -267,13 +282,19 @@ class Tokenizations(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not tokenization_token:
             raise ValueError(f"Expected a non-empty value for `tokenization_token` but received {tokenization_token!r}")
         return self._post(
             path_template("/v1/tokenizations/{tokenization_token}/pause", tokenization_token=tokenization_token),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -289,6 +310,7 @@ class Tokenizations(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         This endpoint is used to ask the card network to send another activation code to
@@ -314,6 +336,8 @@ class Tokenizations(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not tokenization_token:
             raise ValueError(f"Expected a non-empty value for `tokenization_token` but received {tokenization_token!r}")
@@ -326,7 +350,11 @@ class Tokenizations(SyncAPIResource):
                 tokenization_resend_activation_code_params.TokenizationResendActivationCodeParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -348,6 +376,7 @@ class Tokenizations(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Tokenization:
         """
         This endpoint is used to simulate a card's tokenization in the Digital Wallet
@@ -380,6 +409,8 @@ class Tokenizations(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/simulate/tokenizations",
@@ -397,7 +428,11 @@ class Tokenizations(SyncAPIResource):
                 tokenization_simulate_params.TokenizationSimulateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Tokenization,
         )
@@ -412,6 +447,7 @@ class Tokenizations(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """This endpoint is used to ask the card network to unpause a tokenization.
 
@@ -431,13 +467,19 @@ class Tokenizations(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not tokenization_token:
             raise ValueError(f"Expected a non-empty value for `tokenization_token` but received {tokenization_token!r}")
         return self._post(
             path_template("/v1/tokenizations/{tokenization_token}/unpause", tokenization_token=tokenization_token),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -453,6 +495,7 @@ class Tokenizations(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Tokenization:
         """
         This endpoint is used update the digital card art for a digital wallet
@@ -477,6 +520,8 @@ class Tokenizations(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not tokenization_token:
             raise ValueError(f"Expected a non-empty value for `tokenization_token` but received {tokenization_token!r}")
@@ -489,7 +534,11 @@ class Tokenizations(SyncAPIResource):
                 tokenization_update_digital_card_art_params.TokenizationUpdateDigitalCardArtParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Tokenization,
         )
@@ -632,6 +681,7 @@ class AsyncTokenizations(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """This endpoint is used to ask the card network to activate a tokenization.
 
@@ -652,13 +702,19 @@ class AsyncTokenizations(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not tokenization_token:
             raise ValueError(f"Expected a non-empty value for `tokenization_token` but received {tokenization_token!r}")
         return await self._post(
             path_template("/v1/tokenizations/{tokenization_token}/activate", tokenization_token=tokenization_token),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -673,6 +729,7 @@ class AsyncTokenizations(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """This endpoint is used to ask the card network to deactivate a tokenization.
 
@@ -694,13 +751,19 @@ class AsyncTokenizations(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not tokenization_token:
             raise ValueError(f"Expected a non-empty value for `tokenization_token` but received {tokenization_token!r}")
         return await self._post(
             path_template("/v1/tokenizations/{tokenization_token}/deactivate", tokenization_token=tokenization_token),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -715,6 +778,7 @@ class AsyncTokenizations(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """This endpoint is used to ask the card network to pause a tokenization.
 
@@ -735,13 +799,19 @@ class AsyncTokenizations(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not tokenization_token:
             raise ValueError(f"Expected a non-empty value for `tokenization_token` but received {tokenization_token!r}")
         return await self._post(
             path_template("/v1/tokenizations/{tokenization_token}/pause", tokenization_token=tokenization_token),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -757,6 +827,7 @@ class AsyncTokenizations(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         This endpoint is used to ask the card network to send another activation code to
@@ -782,6 +853,8 @@ class AsyncTokenizations(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not tokenization_token:
             raise ValueError(f"Expected a non-empty value for `tokenization_token` but received {tokenization_token!r}")
@@ -794,7 +867,11 @@ class AsyncTokenizations(AsyncAPIResource):
                 tokenization_resend_activation_code_params.TokenizationResendActivationCodeParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -816,6 +893,7 @@ class AsyncTokenizations(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Tokenization:
         """
         This endpoint is used to simulate a card's tokenization in the Digital Wallet
@@ -848,6 +926,8 @@ class AsyncTokenizations(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/simulate/tokenizations",
@@ -865,7 +945,11 @@ class AsyncTokenizations(AsyncAPIResource):
                 tokenization_simulate_params.TokenizationSimulateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Tokenization,
         )
@@ -880,6 +964,7 @@ class AsyncTokenizations(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """This endpoint is used to ask the card network to unpause a tokenization.
 
@@ -899,13 +984,19 @@ class AsyncTokenizations(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not tokenization_token:
             raise ValueError(f"Expected a non-empty value for `tokenization_token` but received {tokenization_token!r}")
         return await self._post(
             path_template("/v1/tokenizations/{tokenization_token}/unpause", tokenization_token=tokenization_token),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -921,6 +1012,7 @@ class AsyncTokenizations(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Tokenization:
         """
         This endpoint is used update the digital card art for a digital wallet
@@ -945,6 +1037,8 @@ class AsyncTokenizations(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not tokenization_token:
             raise ValueError(f"Expected a non-empty value for `tokenization_token` but received {tokenization_token!r}")
@@ -957,7 +1051,11 @@ class AsyncTokenizations(AsyncAPIResource):
                 tokenization_update_digital_card_art_params.TokenizationUpdateDigitalCardArtParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Tokenization,
         )

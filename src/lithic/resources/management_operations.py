@@ -86,6 +86,7 @@ class ManagementOperations(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ManagementOperationTransaction:
         """
         Create management operation
@@ -106,6 +107,8 @@ class ManagementOperations(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/management_operations",
@@ -126,7 +129,11 @@ class ManagementOperations(SyncAPIResource):
                 management_operation_create_params.ManagementOperationCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ManagementOperationTransaction,
         )
@@ -267,6 +274,7 @@ class ManagementOperations(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ManagementOperationTransaction:
         """
         Reverse a management operation
@@ -279,6 +287,8 @@ class ManagementOperations(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not management_operation_token:
             raise ValueError(
@@ -297,7 +307,11 @@ class ManagementOperations(SyncAPIResource):
                 management_operation_reverse_params.ManagementOperationReverseParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ManagementOperationTransaction,
         )
@@ -363,6 +377,7 @@ class AsyncManagementOperations(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ManagementOperationTransaction:
         """
         Create management operation
@@ -383,6 +398,8 @@ class AsyncManagementOperations(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/management_operations",
@@ -403,7 +420,11 @@ class AsyncManagementOperations(AsyncAPIResource):
                 management_operation_create_params.ManagementOperationCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ManagementOperationTransaction,
         )
@@ -544,6 +565,7 @@ class AsyncManagementOperations(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ManagementOperationTransaction:
         """
         Reverse a management operation
@@ -556,6 +578,8 @@ class AsyncManagementOperations(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not management_operation_token:
             raise ValueError(
@@ -574,7 +598,11 @@ class AsyncManagementOperations(AsyncAPIResource):
                 management_operation_reverse_params.ManagementOperationReverseParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ManagementOperationTransaction,
         )

@@ -54,6 +54,7 @@ class CardBulkOrders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CardBulkOrder:
         """Create a new bulk order for physical card shipments.
 
@@ -79,6 +80,8 @@ class CardBulkOrders(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v1/card_bulk_orders",
@@ -91,7 +94,11 @@ class CardBulkOrders(SyncAPIResource):
                 card_bulk_order_create_params.CardBulkOrderCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CardBulkOrder,
         )
@@ -140,6 +147,7 @@ class CardBulkOrders(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CardBulkOrder:
         """Update a bulk order.
 
@@ -156,6 +164,8 @@ class CardBulkOrders(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not bulk_order_token:
             raise ValueError(f"Expected a non-empty value for `bulk_order_token` but received {bulk_order_token!r}")
@@ -163,7 +173,11 @@ class CardBulkOrders(SyncAPIResource):
             path_template("/v1/card_bulk_orders/{bulk_order_token}", bulk_order_token=bulk_order_token),
             body=maybe_transform({"status": status}, card_bulk_order_update_params.CardBulkOrderUpdateParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CardBulkOrder,
         )
@@ -264,6 +278,7 @@ class AsyncCardBulkOrders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CardBulkOrder:
         """Create a new bulk order for physical card shipments.
 
@@ -289,6 +304,8 @@ class AsyncCardBulkOrders(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v1/card_bulk_orders",
@@ -301,7 +318,11 @@ class AsyncCardBulkOrders(AsyncAPIResource):
                 card_bulk_order_create_params.CardBulkOrderCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CardBulkOrder,
         )
@@ -350,6 +371,7 @@ class AsyncCardBulkOrders(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CardBulkOrder:
         """Update a bulk order.
 
@@ -366,6 +388,8 @@ class AsyncCardBulkOrders(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not bulk_order_token:
             raise ValueError(f"Expected a non-empty value for `bulk_order_token` but received {bulk_order_token!r}")
@@ -375,7 +399,11 @@ class AsyncCardBulkOrders(AsyncAPIResource):
                 {"status": status}, card_bulk_order_update_params.CardBulkOrderUpdateParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CardBulkOrder,
         )
