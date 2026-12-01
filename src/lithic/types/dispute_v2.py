@@ -205,7 +205,7 @@ class DisputeV2(BaseModel):
 
     merchant: Merchant
 
-    network: Literal["VISA", "MASTERCARD", "AMEX"]
+    network: Literal["VISA", "MASTERCARD"]
     """Card network handling the dispute."""
 
     status: Optional[Literal["OPEN", "CLOSED"]] = None
