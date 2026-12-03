@@ -395,15 +395,15 @@ class EventNetworkInfo(BaseModel):
 
 class EventRuleResult(BaseModel):
     auth_rule_token: Optional[str] = None
-    """The Auth Rule Token associated with the rule from which the decline originated.
+    """The Auth Rule Token associated with the rule.
 
-    If this is set to null, then the decline was not associated with a
+    If this is set to null, then the result was not associated with a
     customer-configured Auth Rule. This may happen in cases where a transaction is
     declined due to a Lithic-configured security or compliance rule, for example.
     """
 
     explanation: Optional[str] = None
-    """A human-readable explanation outlining the motivation for the rule's decline."""
+    """A human-readable explanation of the rule's result, if the rule provided one."""
 
     name: Optional[str] = None
     """The name for the rule, if any was configured."""
@@ -467,8 +467,16 @@ class EventRuleResult(BaseModel):
         "VEHICLE_NUMBER_INVALID",
         "CARDHOLDER_CHALLENGED",
         "CARDHOLDER_CHALLENGE_FAILED",
+        "PARTIALLY_APPROVED",
+        "HOLD_ADJUSTED",
     ]
-    """The detailed_result associated with this rule's decline."""
+    """The rule's outcome.
+
+    `APPROVED` when the rule approved, `PARTIALLY_APPROVED` when it approved part of
+    the amount, `HOLD_ADJUSTED` when it adjusted the hold, and otherwise the
+    detailed_result of its challenge or decline. `PARTIALLY_APPROVED` and
+    `HOLD_ADJUSTED` only appear here; the event itself reports `APPROVED`.
+    """
 
 
 class EventNetworkSpecificDataMastercardOnBehalfServiceResult(BaseModel):
@@ -522,6 +530,25 @@ class Event(BaseModel):
 
     created: datetime
     """RFC 3339 date and time this event entered the system. UTC time zone."""
+
+    decision_made_by: Optional[Literal["CUSTOMER_ENDPOINT", "CUSTOMER_RULES", "LITHIC_RULES", "ASA_FALLBACK_RULES"]] = (
+        None
+    )
+    """Who decided this authorization.
+
+    Null when the event carries no authorization decision.
+
+    - `CUSTOMER_ENDPOINT`: your ASA endpoint. This includes a decline because your
+      endpoint did not return a decision and ASA fallback rules did not decide.
+    - `CUSTOMER_RULES`: one of your Auth Rules.
+    - `LITHIC_RULES`: Lithic, for example an account or card state check, a
+      Lithic-managed rule, or an approval with no ASA endpoint and no rule that
+      declined or challenged.
+    - `ASA_FALLBACK_RULES`: ASA fallback rules, because a decision could not be
+      obtained from your ASA endpoint. On approved events, `detailed_results` also
+      includes the ASA failure that triggered fallback, for example
+      `["APPROVED", "CUSTOMER_ASA_TIMEOUT"]`.
+    """
 
     detailed_results: List[
         Literal[
