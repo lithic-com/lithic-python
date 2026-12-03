@@ -114,14 +114,14 @@ class V2(SyncAPIResource):
               several event streams, the effective one is defined by the separate
               `event_stream` field.
 
-              - `VELOCITY_LIMIT`: AUTHORIZATION event stream.
+              - `VELOCITY_LIMIT`: AUTHORIZATION or ASA_FALLBACK_AUTHORIZATION event stream.
               - `MERCHANT_LOCK`: AUTHORIZATION event stream.
               - `CONDITIONAL_ACTION`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `TYPESCRIPT_CODE`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `OTHER`: A rule whose type is not exposed through this API. Rules of this type
                 are read-only; `OTHER` cannot be used when creating a rule.
 
@@ -170,14 +170,14 @@ class V2(SyncAPIResource):
               several event streams, the effective one is defined by the separate
               `event_stream` field.
 
-              - `VELOCITY_LIMIT`: AUTHORIZATION event stream.
+              - `VELOCITY_LIMIT`: AUTHORIZATION or ASA_FALLBACK_AUTHORIZATION event stream.
               - `MERCHANT_LOCK`: AUTHORIZATION event stream.
               - `CONDITIONAL_ACTION`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `TYPESCRIPT_CODE`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `OTHER`: A rule whose type is not exposed through this API. Rules of this type
                 are read-only; `OTHER` cannot be used when creating a rule.
 
@@ -238,14 +238,14 @@ class V2(SyncAPIResource):
               several event streams, the effective one is defined by the separate
               `event_stream` field.
 
-              - `VELOCITY_LIMIT`: AUTHORIZATION event stream.
+              - `VELOCITY_LIMIT`: AUTHORIZATION or ASA_FALLBACK_AUTHORIZATION event stream.
               - `MERCHANT_LOCK`: AUTHORIZATION event stream.
               - `CONDITIONAL_ACTION`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `TYPESCRIPT_CODE`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `OTHER`: A rule whose type is not exposed through this API. Rules of this type
                 are read-only; `OTHER` cannot be used when creating a rule.
 
@@ -300,14 +300,14 @@ class V2(SyncAPIResource):
               several event streams, the effective one is defined by the separate
               `event_stream` field.
 
-              - `VELOCITY_LIMIT`: AUTHORIZATION event stream.
+              - `VELOCITY_LIMIT`: AUTHORIZATION or ASA_FALLBACK_AUTHORIZATION event stream.
               - `MERCHANT_LOCK`: AUTHORIZATION event stream.
               - `CONDITIONAL_ACTION`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `TYPESCRIPT_CODE`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `OTHER`: A rule whose type is not exposed through this API. Rules of this type
                 are read-only; `OTHER` cannot be used when creating a rule.
 
@@ -1276,14 +1276,14 @@ class AsyncV2(AsyncAPIResource):
               several event streams, the effective one is defined by the separate
               `event_stream` field.
 
-              - `VELOCITY_LIMIT`: AUTHORIZATION event stream.
+              - `VELOCITY_LIMIT`: AUTHORIZATION or ASA_FALLBACK_AUTHORIZATION event stream.
               - `MERCHANT_LOCK`: AUTHORIZATION event stream.
               - `CONDITIONAL_ACTION`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `TYPESCRIPT_CODE`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `OTHER`: A rule whose type is not exposed through this API. Rules of this type
                 are read-only; `OTHER` cannot be used when creating a rule.
 
@@ -1332,14 +1332,14 @@ class AsyncV2(AsyncAPIResource):
               several event streams, the effective one is defined by the separate
               `event_stream` field.
 
-              - `VELOCITY_LIMIT`: AUTHORIZATION event stream.
+              - `VELOCITY_LIMIT`: AUTHORIZATION or ASA_FALLBACK_AUTHORIZATION event stream.
               - `MERCHANT_LOCK`: AUTHORIZATION event stream.
               - `CONDITIONAL_ACTION`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `TYPESCRIPT_CODE`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `OTHER`: A rule whose type is not exposed through this API. Rules of this type
                 are read-only; `OTHER` cannot be used when creating a rule.
 
@@ -1400,14 +1400,14 @@ class AsyncV2(AsyncAPIResource):
               several event streams, the effective one is defined by the separate
               `event_stream` field.
 
-              - `VELOCITY_LIMIT`: AUTHORIZATION event stream.
+              - `VELOCITY_LIMIT`: AUTHORIZATION or ASA_FALLBACK_AUTHORIZATION event stream.
               - `MERCHANT_LOCK`: AUTHORIZATION event stream.
               - `CONDITIONAL_ACTION`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `TYPESCRIPT_CODE`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `OTHER`: A rule whose type is not exposed through this API. Rules of this type
                 are read-only; `OTHER` cannot be used when creating a rule.
 
@@ -1462,14 +1462,14 @@ class AsyncV2(AsyncAPIResource):
               several event streams, the effective one is defined by the separate
               `event_stream` field.
 
-              - `VELOCITY_LIMIT`: AUTHORIZATION event stream.
+              - `VELOCITY_LIMIT`: AUTHORIZATION or ASA_FALLBACK_AUTHORIZATION event stream.
               - `MERCHANT_LOCK`: AUTHORIZATION event stream.
               - `CONDITIONAL_ACTION`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `TYPESCRIPT_CODE`: AUTHORIZATION, THREE_DS_AUTHENTICATION, TOKENIZATION,
-                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE, or
-                ACH_PAYMENT_UPDATE event stream.
+                ACH_CREDIT_RECEIPT, ACH_DEBIT_RECEIPT, CARD_TRANSACTION_UPDATE,
+                ACH_PAYMENT_UPDATE, or ASA_FALLBACK_AUTHORIZATION event stream.
               - `OTHER`: A rule whose type is not exposed through this API. Rules of this type
                 are read-only; `OTHER` cannot be used when creating a rule.
 

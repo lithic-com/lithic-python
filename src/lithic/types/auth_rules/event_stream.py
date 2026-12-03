@@ -12,4 +12,5 @@ EventStream: TypeAlias = Literal[
     "ACH_DEBIT_RECEIPT",
     "CARD_TRANSACTION_UPDATE",
     "ACH_PAYMENT_UPDATE",
+    "ASA_FALLBACK_AUTHORIZATION",
 ]

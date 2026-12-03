@@ -12,6 +12,12 @@ __all__ = [
     "AuthorizationResultAction",
     "AuthorizationResultActionDeclineActionAuthorization",
     "AuthorizationResultActionChallengeActionAuthorization",
+    "AsaFallbackAuthorizationResult",
+    "AsaFallbackAuthorizationResultAction",
+    "AsaFallbackAuthorizationResultActionDeclineActionAuthorization",
+    "AsaFallbackAuthorizationResultActionChallengeActionAuthorization",
+    "AsaFallbackAuthorizationResultActionApproveActionAsaFallbackAuthorization",
+    "AsaFallbackAuthorizationResultActionPartialApproveActionAsaFallbackAuthorization",
     "Authentication3DSResult",
     "Authentication3DsResultAction",
     "TokenizationResult",
@@ -128,6 +134,134 @@ class AuthorizationResult(BaseModel):
     """Timestamp of the rule evaluation"""
 
     event_stream: Literal["AUTHORIZATION"]
+    """The event stream during which the rule was evaluated"""
+
+    event_token: str
+    """Token of the event that triggered the evaluation"""
+
+    mode: Literal["ACTIVE", "INACTIVE"]
+    """The state of the Auth Rule"""
+
+    rule_version: int
+    """Version of the rule that was evaluated"""
+
+    transaction_token: Optional[str] = None
+    """The token of the transaction that triggered the rule evaluation"""
+
+
+class AsaFallbackAuthorizationResultActionDeclineActionAuthorization(BaseModel):
+    code: Literal[
+        "ACCOUNT_DAILY_SPEND_LIMIT_EXCEEDED",
+        "ACCOUNT_DELINQUENT",
+        "ACCOUNT_INACTIVE",
+        "ACCOUNT_LIFETIME_SPEND_LIMIT_EXCEEDED",
+        "ACCOUNT_MONTHLY_SPEND_LIMIT_EXCEEDED",
+        "ACCOUNT_PAUSED",
+        "ACCOUNT_UNDER_REVIEW",
+        "ADDRESS_INCORRECT",
+        "APPROVED",
+        "AUTH_RULE_ALLOWED_COUNTRY",
+        "AUTH_RULE_ALLOWED_MCC",
+        "AUTH_RULE_BLOCKED_COUNTRY",
+        "AUTH_RULE_BLOCKED_MCC",
+        "AUTH_RULE",
+        "CARD_CLOSED",
+        "CARD_CRYPTOGRAM_VALIDATION_FAILURE",
+        "CARD_EXPIRED",
+        "CARD_EXPIRY_DATE_INCORRECT",
+        "CARD_INVALID",
+        "CARD_NOT_ACTIVATED",
+        "CARD_PAUSED",
+        "CARD_PIN_INCORRECT",
+        "CARD_RESTRICTED",
+        "CARD_SECURITY_CODE_INCORRECT",
+        "CARD_SPEND_LIMIT_EXCEEDED",
+        "CONTACT_CARD_ISSUER",
+        "CUSTOMER_ASA_TIMEOUT",
+        "CUSTOM_ASA_RESULT",
+        "DECLINED",
+        "DO_NOT_HONOR",
+        "DRIVER_NUMBER_INVALID",
+        "FORMAT_ERROR",
+        "INSUFFICIENT_FUNDING_SOURCE_BALANCE",
+        "INSUFFICIENT_FUNDS",
+        "LITHIC_SYSTEM_ERROR",
+        "LITHIC_SYSTEM_RATE_LIMIT",
+        "MALFORMED_ASA_RESPONSE",
+        "MERCHANT_INVALID",
+        "MERCHANT_LOCKED_CARD_ATTEMPTED_ELSEWHERE",
+        "MERCHANT_NOT_PERMITTED",
+        "OVER_REVERSAL_ATTEMPTED",
+        "PIN_BLOCKED",
+        "PROGRAM_CARD_SPEND_LIMIT_EXCEEDED",
+        "PROGRAM_SUSPENDED",
+        "PROGRAM_USAGE_RESTRICTION",
+        "REVERSAL_UNMATCHED",
+        "SCA_REQUIRED",
+        "SECURITY_VIOLATION",
+        "SINGLE_USE_CARD_REATTEMPTED",
+        "SUSPECTED_FRAUD",
+        "TRANSACTION_INVALID",
+        "TRANSACTION_NOT_PERMITTED_TO_ACQUIRER_OR_TERMINAL",
+        "TRANSACTION_NOT_PERMITTED_TO_ISSUER_OR_CARDHOLDER",
+        "TRANSACTION_PREVIOUSLY_COMPLETED",
+        "UNAUTHORIZED_MERCHANT",
+        "VEHICLE_NUMBER_INVALID",
+        "CARDHOLDER_CHALLENGED",
+        "CARDHOLDER_CHALLENGE_FAILED",
+    ]
+    """The detailed result code explaining the specific reason for the decline"""
+
+    type: Literal["DECLINE"]
+
+
+class AsaFallbackAuthorizationResultActionChallengeActionAuthorization(BaseModel):
+    type: Literal["CHALLENGE"]
+
+
+class AsaFallbackAuthorizationResultActionApproveActionAsaFallbackAuthorization(BaseModel):
+    """
+    An applicable fallback rule approves the authorization unless it declines, challenges, or partially approves it, so this action does not change the outcome. It records the rule's explanation in the rule results.
+    """
+
+    type: Literal["APPROVE"]
+
+    explanation: Optional[str] = None
+    """Optional explanation for why this action was taken"""
+
+
+class AsaFallbackAuthorizationResultActionPartialApproveActionAsaFallbackAuthorization(BaseModel):
+    approved_amount: int
+    """The amount approved, in the smallest unit of the cardholder billing currency"""
+
+    type: Literal["PARTIAL_APPROVE"]
+
+    explanation: Optional[str] = None
+    """Optional explanation for why this action was taken"""
+
+
+AsaFallbackAuthorizationResultAction: TypeAlias = Union[
+    AsaFallbackAuthorizationResultActionDeclineActionAuthorization,
+    AsaFallbackAuthorizationResultActionChallengeActionAuthorization,
+    AsaFallbackAuthorizationResultActionApproveActionAsaFallbackAuthorization,
+    AsaFallbackAuthorizationResultActionPartialApproveActionAsaFallbackAuthorization,
+]
+
+
+class AsaFallbackAuthorizationResult(BaseModel):
+    token: str
+    """Globally unique identifier for the evaluation"""
+
+    actions: List[AsaFallbackAuthorizationResultAction]
+    """Actions returned by the rule evaluation"""
+
+    auth_rule_token: str
+    """The Auth Rule token"""
+
+    evaluation_time: datetime
+    """Timestamp of the rule evaluation"""
+
+    event_stream: Literal["ASA_FALLBACK_AUTHORIZATION"]
     """The event stream during which the rule was evaluated"""
 
     event_token: str
@@ -521,6 +655,7 @@ class ACHPaymentUpdateResult(BaseModel):
 
 V2ListResultsResponse: TypeAlias = Union[
     AuthorizationResult,
+    AsaFallbackAuthorizationResult,
     Authentication3DSResult,
     TokenizationResult,
     ACHResult,

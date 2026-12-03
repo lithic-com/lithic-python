@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import List, Optional
+from typing import Dict, List, Optional
 from typing_extensions import Literal
 
 from ..._models import BaseModel
@@ -20,6 +20,13 @@ class VelocityLimitFilters(BaseModel):
     """Merchant Category Codes to exclude from the velocity calculation.
 
     Transactions matching this MCC will be excluded from the calculated velocity.
+    """
+
+    exclude_tags: Optional[Dict[str, str]] = None
+    """Tag key-value pairs to exclude from the velocity calculation.
+
+    Transactions matching all specified tag key-value pairs will be excluded from
+    the calculated velocity.
     """
 
     include_countries: Optional[List[str]] = None
@@ -61,4 +68,11 @@ class VelocityLimitFilters(BaseModel):
 
     Transactions not matching any of the provided will not be included in the
     calculated velocity.
+    """
+
+    include_tags: Optional[Dict[str, str]] = None
+    """Tag key-value pairs to include in the velocity calculation.
+
+    Only transactions matching all specified tag key-value pairs will be included in
+    the calculated velocity.
     """

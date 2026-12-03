@@ -102,8 +102,13 @@ class SpendVelocityFeature(BaseModel):
     period: VelocityLimitPeriod
     """Velocity over the current day since 00:00 / 12 AM in Eastern Time"""
 
-    scope: Literal["CARD", "ACCOUNT"]
-    """The scope the velocity is calculated for"""
+    scope: Literal["CARD", "ACCOUNT", "PROGRAM"]
+    """The scope the velocity is calculated for
+
+    `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+    it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+    one day.
+    """
 
     type: Literal["SPEND_VELOCITY"]
 

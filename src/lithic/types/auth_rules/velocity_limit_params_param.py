@@ -15,10 +15,19 @@ class VelocityLimitParamsParam(TypedDict, total=False):
     period: Required[VelocityLimitPeriodParam]
     """Velocity over the current day since 00:00 / 12 AM in Eastern Time"""
 
-    scope: Required[Literal["CARD", "ACCOUNT"]]
-    """The scope the velocity is calculated for"""
+    scope: Required[Literal["CARD", "ACCOUNT", "PROGRAM"]]
+    """The scope the velocity is calculated for
+
+    `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+    it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+    one day.
+    """
 
     filters: VelocityLimitFiltersParam
+    """
+    Tags are set after a transaction is decided, so `include_tags` and
+    `exclude_tags` don't filter the transaction being evaluated.
+    """
 
     limit_amount: Optional[int]
     """
