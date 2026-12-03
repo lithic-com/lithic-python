@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, List, Union, Optional, cast
+from typing import Any, Dict, List, Union, Optional, cast
 from datetime import date, datetime
 from typing_extensions import Literal, overload
 
@@ -716,6 +716,7 @@ class V2(SyncAPIResource):
         *,
         account_token: str | Omit = omit,
         business_account_token: str | Omit = omit,
+        card_tags: Dict[str, str] | Omit = omit,
         card_token: str | Omit = omit,
         ending_before: str | Omit = omit,
         event_stream: EventStream | Omit = omit,
@@ -737,6 +738,12 @@ class V2(SyncAPIResource):
           account_token: Only return Auth Rules that are bound to the provided account token.
 
           business_account_token: Only return Auth Rules that are bound to the provided business account token.
+
+          card_tags: Only return Auth Rules that would apply to a card carrying all of these tags,
+              e.g. `card_tags[segment]=gold&card_tags[region]=eu`. Returns rules bound to any
+              of the tags and leaves out rules that exclude one of them. Each key may be given
+              once, with up to 10 keys. Cannot be combined with `card_token`, `account_token`
+              or `business_account_token`.
 
           card_token: Only return Auth Rules that are bound to the provided card token.
 
@@ -778,6 +785,7 @@ class V2(SyncAPIResource):
                     {
                         "account_token": account_token,
                         "business_account_token": business_account_token,
+                        "card_tags": card_tags,
                         "card_token": card_token,
                         "ending_before": ending_before,
                         "event_stream": event_stream,
@@ -1878,6 +1886,7 @@ class AsyncV2(AsyncAPIResource):
         *,
         account_token: str | Omit = omit,
         business_account_token: str | Omit = omit,
+        card_tags: Dict[str, str] | Omit = omit,
         card_token: str | Omit = omit,
         ending_before: str | Omit = omit,
         event_stream: EventStream | Omit = omit,
@@ -1899,6 +1908,12 @@ class AsyncV2(AsyncAPIResource):
           account_token: Only return Auth Rules that are bound to the provided account token.
 
           business_account_token: Only return Auth Rules that are bound to the provided business account token.
+
+          card_tags: Only return Auth Rules that would apply to a card carrying all of these tags,
+              e.g. `card_tags[segment]=gold&card_tags[region]=eu`. Returns rules bound to any
+              of the tags and leaves out rules that exclude one of them. Each key may be given
+              once, with up to 10 keys. Cannot be combined with `card_token`, `account_token`
+              or `business_account_token`.
 
           card_token: Only return Auth Rules that are bound to the provided card token.
 
@@ -1940,6 +1955,7 @@ class AsyncV2(AsyncAPIResource):
                     {
                         "account_token": account_token,
                         "business_account_token": business_account_token,
+                        "card_tags": card_tags,
                         "card_token": card_token,
                         "ending_before": ending_before,
                         "event_stream": event_stream,

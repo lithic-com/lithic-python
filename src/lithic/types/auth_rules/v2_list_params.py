@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List
+from typing import Dict, List
 from typing_extensions import Literal, TypedDict
 
 from .event_stream import EventStream
@@ -16,6 +16,15 @@ class V2ListParams(TypedDict, total=False):
 
     business_account_token: str
     """Only return Auth Rules that are bound to the provided business account token."""
+
+    card_tags: Dict[str, str]
+    """
+    Only return Auth Rules that would apply to a card carrying all of these tags,
+    e.g. `card_tags[segment]=gold&card_tags[region]=eu`. Returns rules bound to any
+    of the tags and leaves out rules that exclude one of them. Each key may be given
+    once, with up to 10 keys. Cannot be combined with `card_token`, `account_token`
+    or `business_account_token`.
+    """
 
     card_token: str
     """Only return Auth Rules that are bound to the provided card token."""
