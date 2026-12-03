@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.136.0](https://github.com/lithic-com/lithic-python/compare/v0.135.0...v0.136.0) (2026-12-03)
+
+
+### Features
+
+* **api:** add ALLPOINT to network enums on settlement report and detail endpoints ([cf189c2](https://github.com/lithic-com/lithic-python/commit/cf189c2c19e8e9360d5955bef34cb2d78eeaaa2d))
+* **api:** add AMEX to dispute network enum ([3d20df0](https://github.com/lithic-com/lithic-python/commit/3d20df0f0178bbb81978c254140f11db331f70cc))
+* **api:** add decision_made_by and new rule result values to card transaction events ([1ef9940](https://github.com/lithic-com/lithic-python/commit/1ef9940e69ad60914f7577bfca265c24959f64e2))
+* **api:** add FINAL_CHARGEBACK type to settlement detail records for American Express ([4dcc12c](https://github.com/lithic-com/lithic-python/commit/4dcc12ca4c15104e0edb2aaacd235cfa41804d0a))
+* **api:** add MONEYPASS and NYCE values to transaction and authorization network enums ([bb47b19](https://github.com/lithic-com/lithic-python/commit/bb47b19e1fd75c779db21319c514305026fc33a0))
+* **api:** Document UTC end-of-month card expiry cutoff ([74c3941](https://github.com/lithic-com/lithic-python/commit/74c39418ae1eaf18c70c60f0a9e754f3331d79fe))
+* **api:** Drop the Fraud Command requirement from IS_DOMESTIC in the hold adjustment guide ([#1543](https://github.com/lithic-com/lithic-python/issues/1543)) ([a2c8320](https://github.com/lithic-com/lithic-python/commit/a2c83203e6458063d7b53c2b0809d710d3119a84))
+* **api:** Fix statement amount_due.amount description ([de6db32](https://github.com/lithic-com/lithic-python/commit/de6db32fa2e35169b1fed1433f053f73e2dc7b0a))
+* **api:** support Idempotency-Key header on requests and accept non-UUID keys up to 255 chars ([902e77a](https://github.com/lithic-com/lithic-python/commit/902e77a3190ae594ac8f552853a31da89c4e1243))
+
+
+### Bug Fixes
+
+* **api:** limit memo to 512 characters on hold and external payment requests ([67ad5dd](https://github.com/lithic-com/lithic-python/commit/67ad5dd23233ca48c2f17599702246ef403fedcd))
+* **api:** limit memo to 512 characters when creating or reversing management operations ([7497120](https://github.com/lithic-com/lithic-python/commit/7497120a4c817a592d246da9115b73caefe7ea5b))
+* **api:** remove ATM_DEPOSIT_MISSING from claim reason enum in claim webhook events ([25af8f7](https://github.com/lithic-com/lithic-python/commit/25af8f788a291185f46f866f01a3358c78d9f7db))
+
+
+### Documentation
+
+* **api:** clarify auth rule draft version state and error cover dry run of typescript rules ([4fb2e22](https://github.com/lithic-com/lithic-python/commit/4fb2e22f5f79b6ebad86ada3995508eceb12aad5))
+* **api:** clarify when dispute claims can be submitted in outstanding_requirements description ([3d48402](https://github.com/lithic-com/lithic-python/commit/3d48402ef65a878ae16becf11215ecd04926222e))
+
 ## [0.135.0](https://github.com/lithic-com/lithic-python/compare/v0.134.0...v0.135.0) (2026-11-09)
 
 
