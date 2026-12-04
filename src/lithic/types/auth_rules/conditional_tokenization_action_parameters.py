@@ -87,7 +87,7 @@ class Condition(BaseModel):
 
     The following attributes may be targeted:
 
-    - `TIMESTAMP`: The timestamp of the tokenization request in ISO 8601 format.
+    - `TIMESTAMP`: The timestamp of the event in ISO 8601 format.
     - `TOKENIZATION_CHANNEL`: The channel through which the tokenization request was
       initiated. Valid values are `DIGITAL_WALLET`, `MERCHANT`.
     - `TOKENIZATION_SOURCE`: The source of the tokenization request. Valid values
@@ -128,8 +128,8 @@ class Condition(BaseModel):
         `USER_ID_OS_ID_PAIRING_TOO_NEW`, `USER_ID_TOO_NEW`
     - `TOKEN_REQUESTOR_ID`: Unique identifier for the entity requesting the token.
     - `WALLET_TOKEN_STATUS`: The current status of the wallet token.
-    - `CARD_STATE`: The state of the card being tokenized. Valid values are
-      `CLOSED`, `OPEN`, `PAUSED`, `PENDING_ACTIVATION`, `PENDING_FULFILLMENT`.
+    - `CARD_STATE`: The current state of the card. Valid values are `CLOSED`,
+      `OPEN`, `PAUSED`, `PENDING_ACTIVATION`, `PENDING_FULFILLMENT`.
     """
 
     operation: ConditionalOperation

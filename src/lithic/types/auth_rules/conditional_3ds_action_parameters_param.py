@@ -56,17 +56,16 @@ class Condition(TypedDict, total=False):
     - `ADDRESS_MATCH`: Lithic's evaluation result comparing transaction's address
       data with the cardholder KYC data if it exists. Valid values are `MATCH`,
       `MATCH_ADDRESS_ONLY`, `MATCH_ZIP_ONLY`,`MISMATCH`,`NOT_PRESENT`.
-    - `CARD_STATE`: The current state of the card associated with the
-      authentication. Valid values are `CLOSED`, `OPEN`, `PAUSED`,
-      `PENDING_ACTIVATION`, `PENDING_FULFILLMENT`.
+    - `CARD_STATE`: The current state of the card. Valid values are `CLOSED`,
+      `OPEN`, `PAUSED`, `PENDING_ACTIVATION`, `PENDING_FULFILLMENT`.
     - `CARD_TYPE`: The type of the card associated with the authentication. Valid
       values are `MERCHANT_LOCKED`, `PHYSICAL`, `SINGLE_USE`, `VIRTUAL`.
     - `CARD_PROGRAM_FAMILY`: The program family of the card associated with the
       authentication. Valid values are `CONSUMER`, `COMMERCIAL`.
     - `PIN_STATUS`: The current state of card's PIN. Valid values are `NOT_SET`,
       `OK`, `BLOCKED`.
-    - `CARD_AGE`: The age of the card in seconds at the time of the authentication.
-      Use an integer value.
+    - `CARD_AGE`: The age of the card in seconds at the time of evaluation. Use an
+      integer value.
     """
 
     operation: Required[ConditionalOperation]

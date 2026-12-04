@@ -33,8 +33,6 @@ ConditionalAttribute: TypeAlias = Literal[
     "IS_DOMESTIC",
     "ACCOUNT_AGE",
     "AMOUNT_Z_SCORE",
-    "AVG_TRANSACTION_AMOUNT",
-    "STDEV_TRANSACTION_AMOUNT",
     "IS_NEW_COUNTRY",
     "IS_NEW_MCC",
     "IS_FIRST_TRANSACTION",

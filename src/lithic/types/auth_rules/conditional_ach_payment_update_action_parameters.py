@@ -36,11 +36,11 @@ class Condition(BaseModel):
       (Telephone-Initiated Entry), and others.
     - `RETURN_REASON_CODE`: NACHA return reason code associated with the payment
       (for example, `R01`).
-    - `ACCOUNT_AGE`: The age of the account in seconds at the time of the payment.
-      Use an integer value. For programs where Lithic does not manage or retain
-      account holder data, this attribute does not evaluate.
+    - `ACCOUNT_AGE`: The age of the account holder's account in seconds at the time
+      of evaluation. Use an integer value. For programs where Lithic does not manage
+      or retain account holder data, this attribute does not evaluate.
     - `EXTERNAL_BANK_ACCOUNT_AGE`: The age of the external bank account in seconds
-      at the time of the payment. Use an integer value.
+      at the time of evaluation. Use an integer value.
     - `EXTERNAL_BANK_ACCOUNT_VERIFICATION_METHOD`: The method used to verify the
       external bank account. Valid values are `MANUAL`, `MICRO_DEPOSIT`, `PRENOTE`,
       `EXTERNALLY_VERIFIED`, or `UNVERIFIED`.
