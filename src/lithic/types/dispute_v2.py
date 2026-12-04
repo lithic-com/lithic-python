@@ -66,8 +66,12 @@ class EventFinancialEventData(BaseModel):
     polarity: Literal["CREDIT", "DEBIT"]
     """Direction of funds flow"""
 
-    stage: Literal["CHARGEBACK", "REPRESENTMENT", "PREARBITRATION", "ARBITRATION", "COLLABORATION"]
-    """Stage at which the financial event occurred"""
+    stage: Literal["CHARGEBACK", "REPRESENTMENT", "FINAL_CHARGEBACK", "PREARBITRATION", "ARBITRATION", "COLLABORATION"]
+    """Stage at which the financial event occurred.
+
+    `FINAL_CHARGEBACK` applies to American Express only, where the issuer disputes
+    the representment and liability moves back to the acquirer
+    """
 
 
 class EventFinancialEvent(BaseModel):
