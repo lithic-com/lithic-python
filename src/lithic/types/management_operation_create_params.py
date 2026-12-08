@@ -43,6 +43,7 @@ class ManagementOperationCreateParams(TypedDict, total=False):
             "QUARTERLY",
             "MONTHLY",
             "FEE",
+            "EXTERNAL_INTEREST_EARNED",
         ]
     ]
     """Type of management operation to create.

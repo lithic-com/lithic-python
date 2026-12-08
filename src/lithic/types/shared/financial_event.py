@@ -80,6 +80,8 @@ class FinancialEvent(BaseModel):
             "EXTERNAL_FEDNOW_RELEASED",
             "EXTERNAL_FEDNOW_REVERSED",
             "EXTERNAL_FEDNOW_SETTLED",
+            "EXTERNAL_INTEREST_EARNED",
+            "EXTERNAL_INTEREST_EARNED_REVERSAL",
             "EXTERNAL_RTP_CANCELED",
             "EXTERNAL_RTP_INITIATED",
             "EXTERNAL_RTP_RELEASED",
