@@ -74,6 +74,7 @@ class ClaimUpdatedWebhookEvent(BaseModel):
         "INCORRECT_AMOUNT",
         "ATM_CASH_NOT_DISPENSED",
         "ATM_DEPOSIT_WRONG_AMOUNT",
+        "ATM_DEPOSIT_MISSING",
     ]
     """Dispute reason code provided when creating the claim"""
 
