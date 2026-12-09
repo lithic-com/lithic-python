@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Optional
 from typing_extensions import Literal, TypedDict
 
-__all__ = ["AccountUpdateParams", "VerificationAddress"]
+__all__ = ["AccountUpdateParams"]
 
 
 class AccountUpdateParams(TypedDict, total=False):
@@ -82,29 +82,3 @@ class AccountUpdateParams(TypedDict, total=False):
       of the above categories. A comment should be provided to specify the
       particular reason.
     """
-
-    verification_address: VerificationAddress
-    """
-    Address used during Address Verification Service (AVS) checks during
-    transactions if enabled via Auth Rules. This field is deprecated as AVS checks
-    are no longer supported by Auth Rules. The field will be removed from the schema
-    in a future release.
-    """
-
-
-class VerificationAddress(TypedDict, total=False):
-    """
-    Address used during Address Verification Service (AVS) checks during transactions if enabled via Auth Rules. This field is deprecated as AVS checks are no longer supported by Auth Rules. The field will be removed from the schema in a future release.
-    """
-
-    address1: str
-
-    address2: str
-
-    city: str
-
-    country: str
-
-    postal_code: str
-
-    state: str

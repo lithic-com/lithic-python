@@ -76,14 +76,6 @@ class TestAccounts:
             monthly_spend_limit=0,
             state="ACTIVE",
             substatus="FRAUD_IDENTIFIED",
-            verification_address={
-                "address1": "address1",
-                "address2": "address2",
-                "city": "city",
-                "country": "country",
-                "postal_code": "postal_code",
-                "state": "state",
-            },
         )
         assert_matches_type(Account, account, path=["response"])
 
@@ -296,14 +288,6 @@ class TestAsyncAccounts:
             monthly_spend_limit=0,
             state="ACTIVE",
             substatus="FRAUD_IDENTIFIED",
-            verification_address={
-                "address1": "address1",
-                "address2": "address2",
-                "city": "city",
-                "country": "country",
-                "postal_code": "postal_code",
-                "state": "state",
-            },
         )
         assert_matches_type(Account, account, path=["response"])
 

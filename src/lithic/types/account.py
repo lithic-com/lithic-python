@@ -6,7 +6,7 @@ from typing_extensions import Literal
 
 from .._models import BaseModel
 
-__all__ = ["Account", "SpendLimit", "AccountHolder", "VerificationAddress"]
+__all__ = ["Account", "SpendLimit", "AccountHolder"]
 
 
 class SpendLimit(BaseModel):
@@ -40,35 +40,6 @@ class AccountHolder(BaseModel):
 
     phone_number: str
     """Phone number of the individual."""
-
-
-class VerificationAddress(BaseModel):
-    address1: str
-    """Valid deliverable address (no PO boxes)."""
-
-    city: str
-    """City name."""
-
-    country: str
-    """Country name. Only USA is currently supported."""
-
-    postal_code: str
-    """Valid postal code.
-
-    Only USA postal codes (ZIP codes) are currently supported, entered as a
-    five-digit postal code or nine-digit postal code (ZIP+4) using the format
-    12345-1234.
-    """
-
-    state: str
-    """Valid state code.
-
-    Only USA state codes are currently supported, entered in uppercase ISO 3166-2
-    two-character format.
-    """
-
-    address2: Optional[str] = None
-    """Unit or apartment number (if applicable)."""
 
 
 class Account(BaseModel):
@@ -161,5 +132,3 @@ class Account(BaseModel):
       of the above categories. A comment should be provided to specify the
       particular reason.
     """
-
-    verification_address: Optional[VerificationAddress] = None

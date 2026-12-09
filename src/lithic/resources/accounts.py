@@ -99,7 +99,6 @@ class Accounts(SyncAPIResource):
             ]
         ]
         | Omit = omit,
-        verification_address: account_update_params.VerificationAddress | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -165,11 +164,6 @@ class Accounts(SyncAPIResource):
                 of the above categories. A comment should be provided to specify the
                 particular reason.
 
-          verification_address: Address used during Address Verification Service (AVS) checks during
-              transactions if enabled via Auth Rules. This field is deprecated as AVS checks
-              are no longer supported by Auth Rules. The field will be removed from the schema
-              in a future release.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -192,7 +186,6 @@ class Accounts(SyncAPIResource):
                     "monthly_spend_limit": monthly_spend_limit,
                     "state": state,
                     "substatus": substatus,
-                    "verification_address": verification_address,
                 },
                 account_update_params.AccountUpdateParams,
             ),
@@ -423,7 +416,6 @@ class AsyncAccounts(AsyncAPIResource):
             ]
         ]
         | Omit = omit,
-        verification_address: account_update_params.VerificationAddress | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -489,11 +481,6 @@ class AsyncAccounts(AsyncAPIResource):
                 of the above categories. A comment should be provided to specify the
                 particular reason.
 
-          verification_address: Address used during Address Verification Service (AVS) checks during
-              transactions if enabled via Auth Rules. This field is deprecated as AVS checks
-              are no longer supported by Auth Rules. The field will be removed from the schema
-              in a future release.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -516,7 +503,6 @@ class AsyncAccounts(AsyncAPIResource):
                     "monthly_spend_limit": monthly_spend_limit,
                     "state": state,
                     "substatus": substatus,
-                    "verification_address": verification_address,
                 },
                 account_update_params.AccountUpdateParams,
             ),
