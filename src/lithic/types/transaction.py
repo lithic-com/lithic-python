@@ -545,9 +545,10 @@ class Event(BaseModel):
       Lithic-managed rule, or an approval with no ASA endpoint and no rule that
       declined or challenged.
     - `ASA_FALLBACK_RULES`: ASA fallback rules, because a decision could not be
-      obtained from your ASA endpoint. On approved events, `detailed_results` also
-      includes the ASA failure that triggered fallback, for example
-      `["APPROVED", "CUSTOMER_ASA_TIMEOUT"]`.
+      obtained from your ASA endpoint. `detailed_results` also includes the ASA
+      failure that triggered fallback, for example
+      `["APPROVED", "CUSTOMER_ASA_TIMEOUT"]` or
+      `["AUTH_RULE", "CUSTOMER_ASA_TIMEOUT"]`.
     """
 
     detailed_results: List[
