@@ -179,6 +179,9 @@ class LoanTape(BaseModel):
     credit_product_token: str
     """Globally unique identifier for a credit product"""
 
+    currency: str
+    """3-character alphabetic ISO 4217 code for the currency of the loan tape"""
+
     date: datetime.date
     """Date of transactions that this loan tape covers"""
 

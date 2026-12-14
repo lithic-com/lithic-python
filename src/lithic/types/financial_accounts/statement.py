@@ -143,6 +143,9 @@ class Statement(BaseModel):
     credit_product_token: Optional[str] = None
     """Globally unique identifier for a credit product"""
 
+    currency: str
+    """3-character alphabetic ISO 4217 code for the currency of the statement"""
+
     days_in_billing_cycle: int
     """Number of days in the billing cycle"""
 

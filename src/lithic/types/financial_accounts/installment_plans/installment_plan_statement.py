@@ -91,6 +91,9 @@ class InstallmentPlanStatement(BaseModel):
     created: datetime.datetime
     """Timestamp of when the installment plan was created"""
 
+    currency: str
+    """3-character alphabetic ISO 4217 code for the currency of the installment plan"""
+
     fee_amount: int
     """Enrollment fee charged when the plan was created in cents"""
 
