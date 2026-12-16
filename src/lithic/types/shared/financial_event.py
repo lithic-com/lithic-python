@@ -39,6 +39,7 @@ class FinancialEvent(BaseModel):
             "ACH_ORIGINATION_REJECTED",
             "ACH_ORIGINATION_REVIEWED",
             "ACH_ORIGINATION_SETTLED",
+            "ACH_ORIGINATION_SUBMITTED",
             "ACH_RECEIPT_PROCESSED",
             "ACH_RECEIPT_RELEASED",
             "ACH_RECEIPT_SETTLED",
