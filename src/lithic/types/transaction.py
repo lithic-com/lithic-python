@@ -632,6 +632,7 @@ class Event(BaseModel):
 
     result: Literal[
         "ACCOUNT_PAUSED",
+        "ACCOUNT_STATE_REVIEW",
         "ACCOUNT_STATE_TRANSACTION_FAIL",
         "APPROVED",
         "BANK_CONNECTION_ERROR",
@@ -639,6 +640,7 @@ class Event(BaseModel):
         "CARD_CLOSED",
         "CARD_PAUSED",
         "DECLINED",
+        "DO_NOT_HONOR_ADVICE",
         "FRAUD_ADVICE",
         "IGNORED_TTL_EXPIRY",
         "SUSPECTED_FRAUD",
@@ -649,11 +651,13 @@ class Event(BaseModel):
         "INSUFFICIENT_FUNDS_PRELOAD",
         "INVALID_TRANSACTION",
         "MERCHANT_BLACKLIST",
+        "MERCHANT_INVALID_ADVICE",
         "ORIGINAL_NOT_FOUND",
         "PREVIOUSLY_COMPLETED",
         "SINGLE_USE_RECHARGED",
         "SWITCH_INOPERATIVE_ADVICE",
         "UNAUTHORIZED_MERCHANT",
+        "UNKNOWN_CARDUSER",
         "UNKNOWN_HOST_TIMEOUT",
         "USER_TRANSACTION_LIMIT",
     ]
@@ -776,6 +780,7 @@ class Transaction(BaseModel):
 
     result: Literal[
         "ACCOUNT_PAUSED",
+        "ACCOUNT_STATE_REVIEW",
         "ACCOUNT_STATE_TRANSACTION_FAIL",
         "APPROVED",
         "BANK_CONNECTION_ERROR",
@@ -783,6 +788,7 @@ class Transaction(BaseModel):
         "CARD_CLOSED",
         "CARD_PAUSED",
         "DECLINED",
+        "DO_NOT_HONOR_ADVICE",
         "FRAUD_ADVICE",
         "IGNORED_TTL_EXPIRY",
         "SUSPECTED_FRAUD",
@@ -793,11 +799,13 @@ class Transaction(BaseModel):
         "INSUFFICIENT_FUNDS_PRELOAD",
         "INVALID_TRANSACTION",
         "MERCHANT_BLACKLIST",
+        "MERCHANT_INVALID_ADVICE",
         "ORIGINAL_NOT_FOUND",
         "PREVIOUSLY_COMPLETED",
         "SINGLE_USE_RECHARGED",
         "SWITCH_INOPERATIVE_ADVICE",
         "UNAUTHORIZED_MERCHANT",
+        "UNKNOWN_CARDUSER",
         "UNKNOWN_HOST_TIMEOUT",
         "USER_TRANSACTION_LIMIT",
     ]
