@@ -185,10 +185,10 @@ class Events(SyncAPIResource):
     ) -> SyncCursorPage[Event]:
         """List all events.
 
-        Args:
-          begin: Date string in RFC 3339 format.
+        Events older than 90 days are not returned.
 
-        Only entries created on or after the specified
+        Args:
+          begin: Date string in RFC 3339 format. Only entries created on or after the specified
               time will be included. UTC time zone.
 
           end: Date string in RFC 3339 format. Only entries created before the specified time
@@ -469,10 +469,10 @@ class AsyncEvents(AsyncAPIResource):
     ) -> AsyncPaginator[Event, AsyncCursorPage[Event]]:
         """List all events.
 
-        Args:
-          begin: Date string in RFC 3339 format.
+        Events older than 90 days are not returned.
 
-        Only entries created on or after the specified
+        Args:
+          begin: Date string in RFC 3339 format. Only entries created on or after the specified
               time will be included. UTC time zone.
 
           end: Date string in RFC 3339 format. Only entries created before the specified time
