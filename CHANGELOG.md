@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.137.0](https://github.com/lithic-com/lithic-python/compare/v0.136.0...v0.137.0) (2026-12-16)
+
+
+### Features
+
+* **api:** add ACH_ORIGINATION_SUBMITTED event type to payment and financial transaction events ([1045503](https://github.com/lithic-com/lithic-python/commit/104550301931e3a5c836390bf51ed71771ae5c2d))
+* **api:** add ATM_DEPOSIT_MISSING reason to dispute intake claims ([a93d78e](https://github.com/lithic-com/lithic-python/commit/a93d78eee0dd5aabe55dc8624f0bd44400c0fc5e))
+* **api:** add card type, card program family, and amount certainty attributes to auth rules ([91ca6c4](https://github.com/lithic-com/lithic-python/commit/91ca6c456e63ba2159359774d8e9d59d437b93be))
+* **api:** add card_tags filter to list auth rules endpoint ([431e328](https://github.com/lithic-com/lithic-python/commit/431e328027bfd57abec767a6a511a5be3717cef7))
+* **api:** add currency field to statement, loan tape, and installment plan responses ([14753a4](https://github.com/lithic-com/lithic-python/commit/14753a4c4e659b7dc5d07554ed1f235c5d6496e6))
+* **api:** add external interest earned event types to management operations ([8fca389](https://github.com/lithic-com/lithic-python/commit/8fca389bd61bd0d559f3b969f40bd04e9a0756c0))
+* **api:** add FINAL_CHARGEBACK stage to dispute financial events for American Express disputes ([5e701af](https://github.com/lithic-com/lithic-python/commit/5e701af8e4592421e45a96309a4e1f4be0a06ad9))
+* **api:** add new decline result values to transaction and transaction event result ([10db21a](https://github.com/lithic-com/lithic-python/commit/10db21a9565725563a9b348489b76df54c58f97d))
+* **api:** Remove deprecated verification_address from the account spec ([122d977](https://github.com/lithic-com/lithic-python/commit/122d977595d3c0c6dae3bbb31602d34232eaed61))
+
+
+### Bug Fixes
+
+* **api:** remove AVG and STDEV transaction amount attributes from auth rule conditions ([ade24e2](https://github.com/lithic-com/lithic-python/commit/ade24e28073e0560c4abee38244dafc73165dc95))
+
+
+### Documentation
+
+* **api:** clarify transaction event detailed_results include the ASA failure on fallback declines ([e628266](https://github.com/lithic-com/lithic-python/commit/e628266c4b4facf06aeb56c2ccdf3d5584726970))
+
 ## [0.136.0](https://github.com/lithic-com/lithic-python/compare/v0.135.0...v0.136.0) (2026-12-03)
 
 
