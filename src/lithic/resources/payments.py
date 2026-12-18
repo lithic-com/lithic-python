@@ -466,6 +466,7 @@ class Payments(SyncAPIResource):
         *,
         event_type: Literal[
             "ACH_ORIGINATION_REVIEWED",
+            "ACH_ORIGINATION_SUBMITTED",
             "ACH_ORIGINATION_RELEASED",
             "ACH_ORIGINATION_PROCESSED",
             "ACH_ORIGINATION_SETTLED",
@@ -1123,6 +1124,7 @@ class AsyncPayments(AsyncAPIResource):
         *,
         event_type: Literal[
             "ACH_ORIGINATION_REVIEWED",
+            "ACH_ORIGINATION_SUBMITTED",
             "ACH_ORIGINATION_RELEASED",
             "ACH_ORIGINATION_PROCESSED",
             "ACH_ORIGINATION_SETTLED",
