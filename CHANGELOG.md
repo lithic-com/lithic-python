@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.138.0](https://github.com/lithic-com/lithic-python/compare/v0.137.0...v0.138.0) (2026-12-18)
+
+
+### Features
+
+* **api:** add ACH_ORIGINATION_SUBMITTED event type to payment simulate action ([49f6f37](https://github.com/lithic-com/lithic-python/commit/49f6f3757bd7223edb94ac0765634eeaf8ae700d))
+* **api:** increase maximum page_size to 250 for event and event subscription list endpoints ([8fcf87b](https://github.com/lithic-com/lithic-python/commit/8fcf87b84625be02164938b0d3bda17a587a9db3))
+
+
+### Documentation
+
+* **api:** document 409 conflict responses for external payment create, release, and cancel ([962e7bc](https://github.com/lithic-com/lithic-python/commit/962e7bc35c1c07839a7e05679b248c054a31a906))
+
 ## [0.137.0](https://github.com/lithic-com/lithic-python/compare/v0.136.0...v0.137.0) (2026-12-16)
 
 
