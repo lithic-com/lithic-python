@@ -83,7 +83,14 @@ class NetworkTotals(SyncAPIResource):
         end: Union[str, datetime] | Omit = omit,
         ending_before: str | Omit = omit,
         institution_id: str | Omit = omit,
-        network: Literal["ALLPOINT", "AMEX", "VISA", "MASTERCARD", "MAESTRO", "INTERLINK"] | Omit = omit,
+        lithic_report_date: Union[str, date] | Omit = omit,
+        lithic_report_date_begin: Union[str, date] | Omit = omit,
+        lithic_report_date_end: Union[str, date] | Omit = omit,
+        network: Literal["ALLPOINT", "AMEX", "VISA", "MASTERCARD", "MAESTRO", "INTERLINK", "MONEYPASS", "NYCE"]
+        | Omit = omit,
+        network_report_date: Union[str, date] | Omit = omit,
+        network_report_date_begin: Union[str, date] | Omit = omit,
+        network_report_date_end: Union[str, date] | Omit = omit,
         page_size: int | Omit = omit,
         report_date: Union[str, date] | Omit = omit,
         report_date_begin: Union[str, date] | Omit = omit,
@@ -113,16 +120,36 @@ class NetworkTotals(SyncAPIResource):
 
           institution_id: Institution ID to filter on.
 
+          lithic_report_date: Singular Lithic report date to filter on (YYYY-MM-DD). Cannot be populated in
+              conjunction with lithic_report_date_begin or lithic_report_date_end
+
+          lithic_report_date_begin: Earliest Lithic report date to filter on, inclusive (YYYY-MM-DD)
+
+          lithic_report_date_end: Latest Lithic report date to filter on, inclusive (YYYY-MM-DD)
+
           network: Network to filter on.
+
+          network_report_date: Singular network report date to filter on (YYYY-MM-DD). Cannot be populated in
+              conjunction with network_report_date_begin, network_report_date_end or the
+              report_date parameters
+
+          network_report_date_begin: Earliest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be
+              populated in conjunction with the report_date parameters
+
+          network_report_date_end: Latest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be
+              populated in conjunction with the report_date parameters
 
           page_size: Number of records per page.
 
-          report_date: Singular report date to filter on (YYYY-MM-DD). Cannot be populated in
-              conjunction with report_date_begin or report_date_end.
+          report_date: Deprecated: Use network_report_date. Singular report date to filter on
+              (YYYY-MM-DD). Cannot be populated in conjunction with report_date_begin or
+              report_date_end
 
-          report_date_begin: Earliest report date to filter on, inclusive (YYYY-MM-DD).
+          report_date_begin: Deprecated: Use network_report_date_begin. Earliest report date to filter on,
+              inclusive (YYYY-MM-DD)
 
-          report_date_end: Latest report date to filter on, inclusive (YYYY-MM-DD).
+          report_date_end: Deprecated: Use network_report_date_end. Latest report date to filter on,
+              inclusive (YYYY-MM-DD)
 
           settlement_institution_id: Settlement institution ID to filter on.
 
@@ -151,7 +178,13 @@ class NetworkTotals(SyncAPIResource):
                         "end": end,
                         "ending_before": ending_before,
                         "institution_id": institution_id,
+                        "lithic_report_date": lithic_report_date,
+                        "lithic_report_date_begin": lithic_report_date_begin,
+                        "lithic_report_date_end": lithic_report_date_end,
                         "network": network,
+                        "network_report_date": network_report_date,
+                        "network_report_date_begin": network_report_date_begin,
+                        "network_report_date_end": network_report_date_end,
                         "page_size": page_size,
                         "report_date": report_date,
                         "report_date_begin": report_date_begin,
@@ -227,7 +260,14 @@ class AsyncNetworkTotals(AsyncAPIResource):
         end: Union[str, datetime] | Omit = omit,
         ending_before: str | Omit = omit,
         institution_id: str | Omit = omit,
-        network: Literal["ALLPOINT", "AMEX", "VISA", "MASTERCARD", "MAESTRO", "INTERLINK"] | Omit = omit,
+        lithic_report_date: Union[str, date] | Omit = omit,
+        lithic_report_date_begin: Union[str, date] | Omit = omit,
+        lithic_report_date_end: Union[str, date] | Omit = omit,
+        network: Literal["ALLPOINT", "AMEX", "VISA", "MASTERCARD", "MAESTRO", "INTERLINK", "MONEYPASS", "NYCE"]
+        | Omit = omit,
+        network_report_date: Union[str, date] | Omit = omit,
+        network_report_date_begin: Union[str, date] | Omit = omit,
+        network_report_date_end: Union[str, date] | Omit = omit,
         page_size: int | Omit = omit,
         report_date: Union[str, date] | Omit = omit,
         report_date_begin: Union[str, date] | Omit = omit,
@@ -257,16 +297,36 @@ class AsyncNetworkTotals(AsyncAPIResource):
 
           institution_id: Institution ID to filter on.
 
+          lithic_report_date: Singular Lithic report date to filter on (YYYY-MM-DD). Cannot be populated in
+              conjunction with lithic_report_date_begin or lithic_report_date_end
+
+          lithic_report_date_begin: Earliest Lithic report date to filter on, inclusive (YYYY-MM-DD)
+
+          lithic_report_date_end: Latest Lithic report date to filter on, inclusive (YYYY-MM-DD)
+
           network: Network to filter on.
+
+          network_report_date: Singular network report date to filter on (YYYY-MM-DD). Cannot be populated in
+              conjunction with network_report_date_begin, network_report_date_end or the
+              report_date parameters
+
+          network_report_date_begin: Earliest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be
+              populated in conjunction with the report_date parameters
+
+          network_report_date_end: Latest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be
+              populated in conjunction with the report_date parameters
 
           page_size: Number of records per page.
 
-          report_date: Singular report date to filter on (YYYY-MM-DD). Cannot be populated in
-              conjunction with report_date_begin or report_date_end.
+          report_date: Deprecated: Use network_report_date. Singular report date to filter on
+              (YYYY-MM-DD). Cannot be populated in conjunction with report_date_begin or
+              report_date_end
 
-          report_date_begin: Earliest report date to filter on, inclusive (YYYY-MM-DD).
+          report_date_begin: Deprecated: Use network_report_date_begin. Earliest report date to filter on,
+              inclusive (YYYY-MM-DD)
 
-          report_date_end: Latest report date to filter on, inclusive (YYYY-MM-DD).
+          report_date_end: Deprecated: Use network_report_date_end. Latest report date to filter on,
+              inclusive (YYYY-MM-DD)
 
           settlement_institution_id: Settlement institution ID to filter on.
 
@@ -295,7 +355,13 @@ class AsyncNetworkTotals(AsyncAPIResource):
                         "end": end,
                         "ending_before": ending_before,
                         "institution_id": institution_id,
+                        "lithic_report_date": lithic_report_date,
+                        "lithic_report_date_begin": lithic_report_date_begin,
+                        "lithic_report_date_end": lithic_report_date_end,
                         "network": network,
+                        "network_report_date": network_report_date,
+                        "network_report_date_begin": network_report_date_begin,
+                        "network_report_date_end": network_report_date_end,
                         "page_size": page_size,
                         "report_date": report_date,
                         "report_date_begin": report_date_begin,

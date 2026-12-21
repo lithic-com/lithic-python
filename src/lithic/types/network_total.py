@@ -38,6 +38,9 @@ class NetworkTotal(BaseModel):
     currency: str
     """3-character alphabetic ISO 4217 code."""
 
+    expected_value_date: date
+    """Date the funds are expected to be transferred. YYYY-MM-DD format."""
+
     institution_id: str
     """The institution that activity occurred on.
 
@@ -51,14 +54,26 @@ class NetworkTotal(BaseModel):
     available in the details endpoint.
     """
 
-    network: Literal["ALLPOINT", "AMEX", "VISA", "MASTERCARD", "MAESTRO", "INTERLINK"]
-    """Card network where the transaction took place.
+    lithic_report_date: date
+    """Date the network total is reported on in the Settlement Summary and Details.
 
-    ALLPOINT, AMEX, VISA, MASTERCARD, MAESTRO, or INTERLINK.
+    YYYY-MM-DD format.
+    """
+
+    network: Literal["ALLPOINT", "AMEX", "VISA", "MASTERCARD", "MAESTRO", "INTERLINK", "MONEYPASS", "NYCE"]
+    """Card network where the transaction took place."""
+
+    network_report_date: date
+    """Date the network uses for activity during authorization and in reporting.
+
+    YYYY-MM-DD format.
     """
 
     report_date: date
-    """Date that the network total record applies to. YYYY-MM-DD format."""
+    """Deprecated: Use `network_report_date`.
+
+    Date that the network total record applies to. YYYY-MM-DD format.
+    """
 
     settlement_institution_id: str
     """The institution responsible for settlement.

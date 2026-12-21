@@ -34,23 +34,62 @@ class NetworkTotalListParams(TypedDict, total=False):
     institution_id: str
     """Institution ID to filter on."""
 
-    network: Literal["ALLPOINT", "AMEX", "VISA", "MASTERCARD", "MAESTRO", "INTERLINK"]
+    lithic_report_date: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
+    """Singular Lithic report date to filter on (YYYY-MM-DD).
+
+    Cannot be populated in conjunction with lithic_report_date_begin or
+    lithic_report_date_end
+    """
+
+    lithic_report_date_begin: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
+    """Earliest Lithic report date to filter on, inclusive (YYYY-MM-DD)"""
+
+    lithic_report_date_end: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
+    """Latest Lithic report date to filter on, inclusive (YYYY-MM-DD)"""
+
+    network: Literal["ALLPOINT", "AMEX", "VISA", "MASTERCARD", "MAESTRO", "INTERLINK", "MONEYPASS", "NYCE"]
     """Network to filter on."""
+
+    network_report_date: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
+    """Singular network report date to filter on (YYYY-MM-DD).
+
+    Cannot be populated in conjunction with network_report_date_begin,
+    network_report_date_end or the report_date parameters
+    """
+
+    network_report_date_begin: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
+    """Earliest network report date to filter on, inclusive (YYYY-MM-DD).
+
+    Cannot be populated in conjunction with the report_date parameters
+    """
+
+    network_report_date_end: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
+    """Latest network report date to filter on, inclusive (YYYY-MM-DD).
+
+    Cannot be populated in conjunction with the report_date parameters
+    """
 
     page_size: int
     """Number of records per page."""
 
     report_date: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
-    """Singular report date to filter on (YYYY-MM-DD).
+    """Deprecated: Use network_report_date.
 
-    Cannot be populated in conjunction with report_date_begin or report_date_end.
+    Singular report date to filter on (YYYY-MM-DD). Cannot be populated in
+    conjunction with report_date_begin or report_date_end
     """
 
     report_date_begin: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
-    """Earliest report date to filter on, inclusive (YYYY-MM-DD)."""
+    """Deprecated: Use network_report_date_begin.
+
+    Earliest report date to filter on, inclusive (YYYY-MM-DD)
+    """
 
     report_date_end: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
-    """Latest report date to filter on, inclusive (YYYY-MM-DD)."""
+    """Deprecated: Use network_report_date_end.
+
+    Latest report date to filter on, inclusive (YYYY-MM-DD)
+    """
 
     settlement_institution_id: str
     """Settlement institution ID to filter on."""
